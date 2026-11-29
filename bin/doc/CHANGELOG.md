@@ -47,6 +47,7 @@ All notable changes to this project will be documented in this file.
 - Don't change the setting of the game's window's size when the game is in
   full screen mode
 - Counting width of the game's map
+- Size of starting a crafting recipe dialog
 
 ## [12.9] - 2026-11-01
 
