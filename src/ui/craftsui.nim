@@ -103,7 +103,7 @@ proc showRecipeInfo*(dialog: var GameDialog) {.raises: [], tags: [
     setLayoutRowDynamic(height = height - buttonHeight - 60, cols = 1)
     group(title = "RecipeGroup", flags = {windowNoFlags}):
       if recipe.recipeType == craftType:
-        setLayoutRowDynamic(height = labelHeight, cols = 2, ratio = [0.3.cfloat, 0.7])
+        setLayoutRowDynamic2(height = labelHeight.int, cols = 2, ratio = [0.3.cfloat, 0.7])
         label(str = "Amount:")
         colorLabel(str = $craft.resultAmount, color = theme.colors[goldenColor])
       setLayoutRowDynamic(height = labelHeight, cols = 1)
@@ -164,7 +164,7 @@ proc showRecipeInfo*(dialog: var GameDialog) {.raises: [], tags: [
                 haveTool = true
               colorLabel(str = $item.name, color = theme.colors[
                   if haveTool: greenColor else: redColor])
-      setLayoutRowDynamic(height = labelHeight, cols = 2, ratio = [0.3.cfloat, 0.7])
+      setLayoutRowDynamic2(height = labelHeight.int, cols = 2, ratio = [0.3.cfloat, 0.7])
       label(str = "Workplace:")
       var
         haveWorkplace: bool = false
