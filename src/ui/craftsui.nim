@@ -92,11 +92,10 @@ proc showRecipeInfo*(dialog: var GameDialog) {.raises: [], tags: [
   ## * dialog - the current in-game dialog displayed on the screen
   ##
   ## Returns the modified parameter dialog.
-  const
-    width: float = 400
-    height: float = 500
-
-  let windowName: string = recipe.name
+  let
+    width: float = gameSettings.windowWidth.float / 2.0
+    height: float = gameSettings.windowHeight.float - 100.0
+    windowName: string = recipe.name
   updateDialog(width = width, height = height)
   window(name = windowName, x = dialogX, y = dialogY, w = width, h = height,
       flags = {windowBorder, windowTitle, windowMovable, windowNoScrollbar}):
@@ -274,12 +273,10 @@ proc showSetRecipe*(dialog: var GameDialog) {.raises: [], tags: [
   ##
   ## Returns the modified parameter dialog. It is modified if any error
   ## happened.
-  const
-    width: float = 400
-
   let
+    width: float = gameSettings.windowWidth.float / 2.0
     windowName: string = recipe.name
-    height: float = (buttonHeight * 2) + (buttonHeight * 6) + labelHeight + 60
+    height: float = (buttonHeight * 8) + labelHeight + 60
   updateDialog(width = width, height = height)
   window(name = windowName, x = dialogX, y = dialogY, w = width, h = height,
       flags = {windowBorder, windowTitle, windowMovable, windowNoScrollbar}):
