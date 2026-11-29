@@ -136,7 +136,7 @@ proc loadFactionData(factionNode: XmlNode; factionAction: DataAction;
           career.description = childNode.innerText
           faction.careers[careerIndex] = career
       of "basetype":
-        let baseIndex: string = childNode.attr(name = "index")
+        let baseIndex: XmlAttribute = childNode.attr(name = "index")
         if childNode.attr(name = "action") == "remove":
           {.warning[ProveInit]: off.}
           {.warning[UnsafeDefault]: off.}
@@ -152,7 +152,7 @@ proc loadFactionData(factionNode: XmlNode; factionAction: DataAction;
                 message = "Can't " & $factionAction & " faction '" &
                 factionIndex & "', invalid value for base spawn chance.")
       of "flag":
-        let factionFlag: string = childNode.attr(name = "name")
+        let factionFlag: XmlAttribute = childNode.attr(name = "name")
         if childNode.attr(name = "action") == "remove":
           for index, flag in faction.foodTypes:
             if flag == factionFlag:
@@ -179,7 +179,7 @@ proc loadFactions*(fileName: Path) {.raises: [DataLoadingError],
       if factionNode.kind != xnElement:
         continue
       let
-        factionIndex: string = factionNode.attr(name = "index")
+        factionIndex: XmlAttribute = factionNode.attr(name = "index")
         factionAction: DataAction = try:
             parseEnum[DataAction](s = factionNode.attr(
                 name = "action").toLowerAscii)
@@ -205,7 +205,7 @@ proc loadFactions*(fileName: Path) {.raises: [DataLoadingError],
             FactionData()
         else:
           FactionData()
-      var attribute: string = factionNode.attr(name = "name")
+      var attribute: XmlAttribute = factionNode.attr(name = "name")
       if attribute.len() > 0:
         faction.name = attribute
       attribute = factionNode.attr(name = "membername")
