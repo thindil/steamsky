@@ -27,6 +27,7 @@ All notable changes to this project will be documented in this file.
 - Better looking information about the player's ship's crew members
 - Better looking the dialog with information about the selected player's ship's
   module
+- Betterk looking information about crafting recipes
 
 ### Fixed
 - Selecting the proper workshop from their list when showing crafting recipes
