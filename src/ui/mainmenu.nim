@@ -85,9 +85,6 @@ proc setMainMenu*(dialog: var GameDialog) {.raises: [], tags: [
   except OSError:
     dialog = setError(message = "Can't check savegames.")
   showHoFButton = fileExists(filename = saveDirectory.string & "halloffame.dat")
-  labelHeight = gameSettings.interfaceFontSize.float + 11
-  tabHeight = gameSettings.interfaceFontSize.float + 16
-  mapButtonHeight = gameSettings.interfaceFontSize.float + 6
   nuklearResizeWin(width = gameSettings.windowWidth,
       height = gameSettings.windowHeight)
   nuklearSetWindowPos(x = windowCentered, y = windowCentered)
