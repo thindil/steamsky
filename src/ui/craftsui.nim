@@ -81,8 +81,8 @@ proc setMaluses(dialog: var GameDialog) {.raises: [], tags: [RootEffect],
   ## Returns the modified parameter dialog. It is modified when an error
   ## occured.
   maluses = @[]
-  for malus in {CraftMaluses.none..CraftMaluses.lessDurable}:
-    maluses.add(y = $malus)
+  for malus2 in {CraftMaluses.none..CraftMaluses.lessDurable}:
+    maluses.add(y = $malus2)
   try:
     if craft.resultIndex in weaponsList or craft.resultIndex in shieldsList or
         craft.resultIndex in headArmorsList or craft.resultIndex in
