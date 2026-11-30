@@ -23,6 +23,7 @@ import contracts, nimalyzer
 import bases, basescargo, basesship, game, game2, items, maps, messages,
     shipscargo, shipscrew, types
 
+{.push ruleOff: "objects".}
 type
   NothingToRepairError* = object of CatchableError
     ## Raised when there is nothing to repair on the player's ship
@@ -34,6 +35,7 @@ type
   RemovingError* = object of CatchableError
     ## Raised when there is a problem with removing a modue from the player's
     ## ship
+{.pop ruleOff: "objects".}
 
 proc repairShip*(moduleIndex: int) {.raises: [NothingToRepairError,
     NotEnoughMoneyError, KeyError, Exception], tags: [WriteIOEffect,
