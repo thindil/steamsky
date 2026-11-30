@@ -276,7 +276,9 @@ proc showSetRecipe*(dialog: var GameDialog) {.raises: [], tags: [
   let
     width: float = gameSettings.windowWidth.float / 2.0
     windowName: string = "Start " & recipe.name.toLower
-    height: float = (buttonHeight * 8) + labelHeight + 60
+    height: float = (buttonHeight * 5) + 70 + (if workshops.len > 1:
+        buttonHeight else: 0) + (if recipe.recipeType == craftType:
+        (buttonHeight * 5) + 20 else: 0)
   updateDialog(width = width, height = height)
   window(name = windowName, x = dialogX, y = dialogY, w = width, h = height,
       flags = {windowBorder, windowTitle, windowMovable, windowNoScrollbar}):
@@ -301,9 +303,9 @@ proc showSetRecipe*(dialog: var GameDialog) {.raises: [], tags: [
           itemHeight = labelHeight.int, x = 200, y = 150,
           tooltip = "Desired quality of crafted item. Better quality raises difficulty of crafting, worse lowers.")
       # Show special properties setting
-      setLayoutRowDynamic(height = labelHeight, cols = 1)
+      setLayoutRowDynamic(height = buttonHeight, cols = 1)
       label(str = "Special:", alignment = centered)
-      setLayoutRowDynamic(height = buttonHeight, cols = 3, ratio = [0.4.cfloat,
+      setLayoutRowDynamic2(height = buttonHeight.int, cols = 3, ratio = [0.4.cfloat,
           0.2, 0.4])
       var newBonus: Natural = comboList(items = bonuses, selected = bonus,
           itemHeight = labelHeight.int, x = 200, y = 150,
