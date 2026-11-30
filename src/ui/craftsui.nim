@@ -20,7 +20,7 @@
 
 import std/[algorithm, strutils, tables]
 import contracts, nuklear/nuklear_sdl_renderer
-import ../[config, crafts, crewinventory, game, shipscrew, shipmodules, types]
+import ../[config, crafts, crewinventory, game, items, shipscrew, shipmodules, types]
 import coreui, dialogs, errordialog, header, messagesui, setui, table, themes, utilsui2
 
 type
@@ -61,8 +61,13 @@ proc setBonuses(dialog: var GameDialog) {.raises: [], tags: [RootEffect],
   for bonus in {CraftBonuses.none..CraftBonuses.moreDurable}:
     bonuses.add(y = $bonus)
   try:
-    if itemsList[craft.resultIndex].value[1] > 0:
+    if craft.resultIndex in weaponsList or craft.resultIndex in shieldsList or
+        craft.resultIndex in headArmorsList or craft.resultIndex in
+        chestArmorsList or craft.resultIndex in armsArmorsList or
+        craft.resultIndex in legsArmorsList or
+        itemsList[craft.resultIndex].itemType in toolsList:
       bonuses.add(y = $CraftBonuses.lessBreakable)
+    if itemsList[craft.resultIndex].value[1] > 0:
       bonuses.add(y = $CraftBonuses.moreEffective)
   except KeyError:
     dialog = setError(message = "Can't set bonuses list")
@@ -79,8 +84,13 @@ proc setMaluses(dialog: var GameDialog) {.raises: [], tags: [RootEffect],
   for malus in {CraftMaluses.none..CraftMaluses.lessDurable}:
     maluses.add(y = $malus)
   try:
+    if craft.resultIndex in weaponsList or craft.resultIndex in shieldsList or
+        craft.resultIndex in headArmorsList or craft.resultIndex in
+        chestArmorsList or craft.resultIndex in armsArmorsList or
+        craft.resultIndex in legsArmorsList or
+        itemsList[craft.resultIndex].itemType in toolsList:
+      maluses.add(y = $CraftBonuses.lessBreakable)
     if itemsList[craft.resultIndex].value[1] > 0:
-      maluses.add(y = $CraftMaluses.moreBreakable)
       maluses.add(y = $CraftMaluses.lessEffective)
   except KeyError:
     dialog = setError(message = "Can't set maluses list")
@@ -314,10 +324,10 @@ proc showSetRecipe*(dialog: var GameDialog) {.raises: [], tags: [
         bonus = newBonus
         malus = (if bonus > 0: 1 else: 0)
         maluses = @[]
-        for malus in {CraftMaluses.none..CraftMaluses.lessDurable}:
-          if newBonus > 0 and malus.ord == newBonus:
+        for malus2 in {CraftMaluses.none..CraftMaluses.lessDurable}:
+          if newBonus > 0 and malus2.ord == newBonus:
             continue
-          maluses.add(y = $malus)
+          maluses.add(y = $malus2)
         try:
           if itemsList[craft.resultIndex].value[1] > 0 and newBonus !=
               CraftBonuses.lessBreakable.ord:
