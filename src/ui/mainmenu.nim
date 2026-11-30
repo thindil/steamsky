@@ -121,7 +121,7 @@ proc showMainMenu*(state: var GameState; dialog: var GameDialog) {.raises: [],
     var y: float = buttonHeight + 7;
     if showLoadButton:
       row(x = x, y = y, w = w, h = buttonHeight):
-        y += buttonHeight + 10
+        y += buttonHeight + 7
         labelButton(title = "Load game",
             tooltip = "Load one of the previously saved games"):
           state = loadGame
