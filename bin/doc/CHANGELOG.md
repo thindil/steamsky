@@ -48,6 +48,8 @@ All notable changes to this project will be documented in this file.
   full screen mode
 - Counting width of the game's map
 - Size of starting a crafting recipe dialog
+- Special crafting feature related to chance to take damage for items should
+  be available only for selected types of items
 
 ## [12.9] - 2026-11-01
 
