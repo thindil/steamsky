@@ -878,9 +878,6 @@ type
     ## Pointer to nk_buffer type
   nk_table* {.importc: "struct nk_table", completeStruct.} = object
     ## Internal Nuklear type
-    `seq`*, size*: cuint
-    keys*, values*: pointer
-    next*, prev*: ptr nk_table
   nk_text_edit* {.importc: "struct nk_text_edit".} = object
     ## Internal Nuklear type
   nk_plugin_paste* = proc (handle: nk_handle; edit: ptr nk_text_edit) {.cdecl.}
