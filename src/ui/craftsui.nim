@@ -275,7 +275,7 @@ proc showSetRecipe*(dialog: var GameDialog) {.raises: [], tags: [
   ## happened.
   let
     width: float = gameSettings.windowWidth.float / 2.0
-    windowName: string = "Start " & recipe.name.toLower
+    windowName: string = recipe.name & " "
     height: float = (buttonHeight * 5) + 70 + (if workshops.len > 1:
         buttonHeight else: 0) + (if recipe.recipeType == craftType:
         (buttonHeight * 5) + 20 else: 0)
