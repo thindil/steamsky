@@ -57,19 +57,18 @@ proc setBonuses(dialog: var GameDialog) {.raises: [], tags: [RootEffect],
   ##
   ## Returns the modified parameter dialog. It is modified when an error
   ## occured.
-  echo "here"
   var currMalus: CraftMaluses = CraftMaluses.none
-  for malus2 in CraftMaluses:
-    if maluses[malus] == $malus2:
-      currMalus = malus2
-      break
+  if maluses.len > 0:
+    for malus2 in CraftMaluses:
+      if maluses[malus] == $malus2:
+        currMalus = malus2
+        break
   bonuses = @[]
   for bonus2 in {CraftBonuses.none..CraftBonuses.moreDurable}:
     if currMalus > CraftMaluses.none and (currMalus.ord == bonus2.ord or
         bonus2 == CraftBonuses.none):
       continue
     bonuses.add(y = $bonus2)
-  echo "here2"
   try:
     if currMalus != moreBreakable and (craft.resultIndex in weaponsList or
         craft.resultIndex in shieldsList or
@@ -83,7 +82,6 @@ proc setBonuses(dialog: var GameDialog) {.raises: [], tags: [RootEffect],
       bonuses.add(y = $CraftBonuses.moreEffective)
   except KeyError:
     dialog = setError(message = "Can't set bonuses list")
-  echo "hereend"
 
 proc setMaluses(dialog: var GameDialog) {.raises: [], tags: [RootEffect],
     contractual.} =
@@ -94,10 +92,11 @@ proc setMaluses(dialog: var GameDialog) {.raises: [], tags: [RootEffect],
   ## Returns the modified parameter dialog. It is modified when an error
   ## occured.
   var currBonus: CraftBonuses = CraftBonuses.none
-  for bonus2 in CraftBonuses:
-    if bonuses[bonus] == $bonus2:
-      currBonus = bonus2
-      break
+  if bonuses.len > 0:
+    for bonus2 in CraftBonuses:
+      if bonuses[bonus] == $bonus2:
+        currBonus = bonus2
+        break
   maluses = @[]
   for malus2 in {CraftMaluses.none..CraftMaluses.lessDurable}:
     if currBonus > CraftBonuses.none and (currBonus.ord == malus2.ord or
@@ -111,7 +110,7 @@ proc setMaluses(dialog: var GameDialog) {.raises: [], tags: [RootEffect],
         craft.resultIndex in armsArmorsList or
         craft.resultIndex in legsArmorsList or
         itemsList[craft.resultIndex].itemType in toolsList):
-      maluses.add(y = $CraftBonuses.lessBreakable)
+      maluses.add(y = $CraftMaluses.moreBreakable)
     if currBonus != moreEffective and itemsList[craft.resultIndex].value[1] > 0:
       maluses.add(y = $CraftMaluses.lessEffective)
   except KeyError:
@@ -345,7 +344,8 @@ proc showSetRecipe*(dialog: var GameDialog) {.raises: [], tags: [
       if newBonus != bonus:
         bonus = newBonus
         malus = 0
-        if bonus == 0:
+        if bonuses[bonus] == $CraftBonuses.none:
+          maluses = @[]
           setBonuses(dialog = dialog)
         setMaluses(dialog = dialog)
       label(str = "<=>", alignment = centered)
@@ -355,7 +355,8 @@ proc showSetRecipe*(dialog: var GameDialog) {.raises: [], tags: [
       if newMalus != malus:
         malus = newMalus
         bonus = 0
-        if malus == 0:
+        if maluses[malus] == $CraftMaluses.none:
+          bonuses = @[]
           setMaluses(dialog = dialog)
         setBonuses(dialog = dialog)
     setLayoutRowDynamic(height = buttonHeight, cols = 1)
