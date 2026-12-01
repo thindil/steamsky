@@ -344,9 +344,8 @@ proc showSetRecipe*(dialog: var GameDialog) {.raises: [], tags: [
       if newBonus != bonus:
         bonus = newBonus
         malus = 0
-        if bonuses[bonus] == $CraftBonuses.none:
-          maluses = @[]
-          setBonuses(dialog = dialog)
+        maluses = @[]
+        setBonuses(dialog = dialog)
         setMaluses(dialog = dialog)
       label(str = "<=>", alignment = centered)
       var newMalus: Natural = comboList(items = maluses, selected = malus,
@@ -355,9 +354,8 @@ proc showSetRecipe*(dialog: var GameDialog) {.raises: [], tags: [
       if newMalus != malus:
         malus = newMalus
         bonus = 0
-        if maluses[malus] == $CraftMaluses.none:
-          bonuses = @[]
-          setMaluses(dialog = dialog)
+        bonuses = @[]
+        setMaluses(dialog = dialog)
         setBonuses(dialog = dialog)
     setLayoutRowDynamic(height = buttonHeight, cols = 1)
     # Show workshop setting if needed
