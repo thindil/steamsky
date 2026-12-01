@@ -866,14 +866,6 @@ type
     userdata*: nk_handle
   nk_buffer* {.importc: "struct nk_buffer", completeStruct.} = object
     ## Internal Nuklear type
-    allocated*, needed*: nk_size
-    memory*: nk_memory
-    size*: nk_size
-    `type`*: AllocationType
-    pool*: nk_allocator
-    grow_factor*: cfloat
-    calls*: nk_size
-    marker*: array[bufferMax, nk_buffer_marker]
   PNkBuffer* = ptr nk_buffer
     ## Pointer to nk_buffer type
   nk_table* {.importc: "struct nk_table", completeStruct.} = object
