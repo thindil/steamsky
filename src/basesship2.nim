@@ -52,7 +52,7 @@ proc repairShip*(moduleIndex: int) {.raises: [NothingToRepairError,
     repairCost(cost = cost, time = time, moduleIndex = moduleIndex)
     if cost == 0:
       raise newException(exceptn = NothingToRepairError, message = "")
-    let traderIndex: int = findMember(order = talk)
+    let traderIndex: ExtendedNatural = findMember(order = talk)
     countPrice(price = cost, traderIndex = traderIndex)
     let moneyAmount: Natural = moneyAmount(inventory = playerShip.cargo)
     if moneyAmount < cost:
@@ -268,7 +268,7 @@ proc upgradeShip*(install: bool; moduleIndex: Natural) {.raises: [
     let moneyAmount: Natural = moneyAmount(inventory = playerShip.cargo)
     if moneyAmount == 0:
       raise newException(exceptn = NoMoneyError, message = "")
-    var hullIndex, modulesAmount, freeTurretIndex: int = 0
+    var hullIndex, modulesAmount, freeTurretIndex: Natural = 0
     for index, module in playerShip.modules:
       case module.mType
       of hull:
@@ -281,7 +281,7 @@ proc upgradeShip*(install: bool; moduleIndex: Natural) {.raises: [
       else:
         discard
     let
-      traderIndex: int = findMember(order = talk)
+      traderIndex: ExtendedNatural = findMember(order = talk)
       baseIndex: ExtendedBasesRange = skyMap[playerShip.skyX][
           playerShip.skyY].baseIndex
     var price: Natural = 0
@@ -292,7 +292,7 @@ proc upgradeShip*(install: bool; moduleIndex: Natural) {.raises: [
           freeTurretIndex = freeTurretIndex, price = price)
     else:
       let
-        shipModuleIndex: int = moduleIndex
+        shipModuleIndex: Natural = moduleIndex
         damage: float = 1.0 - (playerShip.modules[
             shipModuleIndex].durability.float / playerShip.modules[
             shipModuleIndex].maxDurability.float)
