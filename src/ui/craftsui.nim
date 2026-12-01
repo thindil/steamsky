@@ -57,20 +57,33 @@ proc setBonuses(dialog: var GameDialog) {.raises: [], tags: [RootEffect],
   ##
   ## Returns the modified parameter dialog. It is modified when an error
   ## occured.
+  echo "here"
+  var currMalus: CraftMaluses = CraftMaluses.none
+  for malus2 in CraftMaluses:
+    if maluses[malus] == $malus2:
+      currMalus = malus2
+      break
   bonuses = @[]
-  for bonus in {CraftBonuses.none..CraftBonuses.moreDurable}:
-    bonuses.add(y = $bonus)
+  for bonus2 in {CraftBonuses.none..CraftBonuses.moreDurable}:
+    if currMalus > CraftMaluses.none and (currMalus.ord == bonus2.ord or
+        bonus2 == CraftBonuses.none):
+      continue
+    bonuses.add(y = $bonus2)
+  echo "here2"
   try:
-    if craft.resultIndex in weaponsList or craft.resultIndex in shieldsList or
-        craft.resultIndex in headArmorsList or craft.resultIndex in
-        chestArmorsList or craft.resultIndex in armsArmorsList or
+    if currMalus != moreBreakable and (craft.resultIndex in weaponsList or
+        craft.resultIndex in shieldsList or
+        craft.resultIndex in headArmorsList or
+        craft.resultIndex in chestArmorsList or
+        craft.resultIndex in armsArmorsList or
         craft.resultIndex in legsArmorsList or
-        itemsList[craft.resultIndex].itemType in toolsList:
+        itemsList[craft.resultIndex].itemType in toolsList):
       bonuses.add(y = $CraftBonuses.lessBreakable)
-    if itemsList[craft.resultIndex].value[1] > 0:
+    if currMalus != lessEffective and itemsList[craft.resultIndex].value[1] > 0:
       bonuses.add(y = $CraftBonuses.moreEffective)
   except KeyError:
     dialog = setError(message = "Can't set bonuses list")
+  echo "hereend"
 
 proc setMaluses(dialog: var GameDialog) {.raises: [], tags: [RootEffect],
     contractual.} =
@@ -341,12 +354,10 @@ proc showSetRecipe*(dialog: var GameDialog) {.raises: [], tags: [
           tooltip = "Optional special malus for the crafted item. If you select any, you will need also to select a bonus for it.")
       if newMalus != malus:
         malus = newMalus
-        bonus = (if malus > 0: 1 else: 0)
+        bonus = 0
         if malus == 0:
           setMaluses(dialog = dialog)
         setBonuses(dialog = dialog)
-        if malus > 0:
-          bonuses.delete(i = malus)
     setLayoutRowDynamic(height = buttonHeight, cols = 1)
     # Show workshop setting if needed
     if workshops.len > 1:
