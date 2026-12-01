@@ -323,19 +323,11 @@ proc showSetRecipe*(dialog: var GameDialog) {.raises: [], tags: [
       if newBonus != bonus:
         bonus = newBonus
         malus = (if bonus > 0: 1 else: 0)
-        maluses = @[]
-        for malus2 in {CraftMaluses.none..CraftMaluses.lessDurable}:
-          if newBonus > 0 and malus2.ord == newBonus:
-            continue
-          maluses.add(y = $malus2)
-        try:
-          if itemsList[craft.resultIndex].value[1] > 0 and newBonus !=
-              CraftBonuses.lessBreakable.ord:
-            maluses.add(y = $CraftMaluses.moreBreakable)
-        except KeyError:
-          dialog = setError(message = "Can't set maluses list2.")
         if bonus == 0:
           setBonuses(dialog = dialog)
+        setMaluses(dialog = dialog)
+        if bonus > 0:
+          maluses.delete(i = bonus)
       label(str = "<=>", alignment = centered)
       var newMalus: Natural = comboList(items = maluses, selected = malus,
           itemHeight = labelHeight.int, x = 200, y = 150,
@@ -343,19 +335,11 @@ proc showSetRecipe*(dialog: var GameDialog) {.raises: [], tags: [
       if newMalus != malus:
         malus = newMalus
         bonus = (if malus > 0: 1 else: 0)
-        bonuses = @[]
-        for bonus in {CraftBonuses.none..CraftBonuses.moreDurable}:
-          if newMalus > 0 and bonus.ord == newMalus:
-            continue
-          bonuses.add(y = $bonus)
-        try:
-          if itemsList[craft.resultIndex].value[1] > 0 and newMalus !=
-              CraftMaluses.moreBreakable.ord:
-            bonuses.add(y = $CraftBonuses.lessBreakable)
-        except KeyError:
-          dialog = setError(message = "Can't set bonuses list2.")
         if malus == 0:
           setMaluses(dialog = dialog)
+        setBonuses(dialog = dialog)
+        if malus > 0:
+          bonuses.delete(i = malus)
     setLayoutRowDynamic(height = buttonHeight, cols = 1)
     # Show workshop setting if needed
     if workshops.len > 1:
