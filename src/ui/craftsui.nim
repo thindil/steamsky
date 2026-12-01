@@ -87,18 +87,19 @@ proc setMaluses(dialog: var GameDialog) {.raises: [], tags: [RootEffect],
       break
   maluses = @[]
   for malus2 in {CraftMaluses.none..CraftMaluses.lessDurable}:
-    if currBonus > CraftBonuses.none and currBonus.ord == malus2.ord:
+    if currBonus > CraftBonuses.none and (currBonus.ord == malus2.ord or
+        malus2 == CraftMaluses.none):
       continue
     maluses.add(y = $malus2)
   try:
-    if currBonus != lessBreakable and craft.resultIndex in weaponsList or
+    if currBonus != lessBreakable and (craft.resultIndex in weaponsList or
         craft.resultIndex in shieldsList or craft.resultIndex in headArmorsList or
         craft.resultIndex in chestArmorsList or
         craft.resultIndex in armsArmorsList or
         craft.resultIndex in legsArmorsList or
-        itemsList[craft.resultIndex].itemType in toolsList:
+        itemsList[craft.resultIndex].itemType in toolsList):
       maluses.add(y = $CraftBonuses.lessBreakable)
-    if itemsList[craft.resultIndex].value[1] > 0:
+    if currBonus != moreEffective and itemsList[craft.resultIndex].value[1] > 0:
       maluses.add(y = $CraftMaluses.lessEffective)
   except KeyError:
     dialog = setError(message = "Can't set maluses list")
