@@ -80,13 +80,21 @@ proc setMaluses(dialog: var GameDialog) {.raises: [], tags: [RootEffect],
   ##
   ## Returns the modified parameter dialog. It is modified when an error
   ## occured.
+  var currBonus: CraftBonuses = CraftBonuses.none
+  for bonus2 in CraftBonuses:
+    if bonuses[bonus] == $bonus2:
+      currBonus = bonus2
+      break
   maluses = @[]
   for malus2 in {CraftMaluses.none..CraftMaluses.lessDurable}:
+    if currBonus > CraftBonuses.none and currBonus.ord == malus2.ord:
+      continue
     maluses.add(y = $malus2)
   try:
-    if craft.resultIndex in weaponsList or craft.resultIndex in shieldsList or
-        craft.resultIndex in headArmorsList or craft.resultIndex in
-        chestArmorsList or craft.resultIndex in armsArmorsList or
+    if currBonus != lessBreakable and craft.resultIndex in weaponsList or
+        craft.resultIndex in shieldsList or craft.resultIndex in headArmorsList or
+        craft.resultIndex in chestArmorsList or
+        craft.resultIndex in armsArmorsList or
         craft.resultIndex in legsArmorsList or
         itemsList[craft.resultIndex].itemType in toolsList:
       maluses.add(y = $CraftBonuses.lessBreakable)
@@ -322,12 +330,10 @@ proc showSetRecipe*(dialog: var GameDialog) {.raises: [], tags: [
           tooltip = "Optional special bonus for the crafted item. If you select any, you will need also to select a malus for it.")
       if newBonus != bonus:
         bonus = newBonus
-        malus = (if bonus > 0: 1 else: 0)
+        malus = 0
         if bonus == 0:
           setBonuses(dialog = dialog)
         setMaluses(dialog = dialog)
-        if bonus > 0:
-          maluses.delete(i = bonus)
       label(str = "<=>", alignment = centered)
       var newMalus: Natural = comboList(items = maluses, selected = malus,
           itemHeight = labelHeight.int, x = 200, y = 150,
