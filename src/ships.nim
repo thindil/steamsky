@@ -70,11 +70,11 @@ proc loadShipModules(shipNode: XmlNode; shipAction: DataAction;
   body:
     for module in shipNode.findAll(tag = "module"):
       let
-        moduleAmount: int = try:
+        moduleAmount: Positive = try:
             module.attr(name = "amount").parseInt
           except ValueError:
             1
-        moduleIndex: int = try:
+        moduleIndex: Natural = try:
             module.attr(name = "index").parseInt
           except ValueError:
           raise newException(exceptn = DataLoadingError,
@@ -109,7 +109,7 @@ proc loadShipCargo(shipNode: XmlNode; shipAction: DataAction;
   ## Returns the modified parameter ship.
   body:
     for item in shipNode.findAll(tag = "cargo"):
-      let itemIndex: int = try:
+      let itemIndex: Natural = try:
             item.attr(name = "index").parseInt
           except ValueError:
           raise newException(exceptn = DataLoadingError,
@@ -124,11 +124,11 @@ proc loadShipCargo(shipNode: XmlNode; shipAction: DataAction;
             parseEnum[DataAction](s = item.attr(name = "action").toLowerAscii)
           except ValueError:
             DataAction.add
-        itemAmount: int = try:
+        itemAmount: Natural = try:
             item.attr(name = "amount").parseInt
           except ValueError:
             0
-      var minAmount, maxAmount: int = 0
+      var minAmount, maxAmount: Natural = 0
       if itemAmount == 0:
         minAmount = try:
               item.attr(name = "minamount").parseInt
@@ -185,7 +185,7 @@ proc loadShipCrew(shipNode: XmlNode; shipAction: DataAction;
   ## Returns the modified parameter ship.
   body:
     for member in shipNode.findAll(tag = "member"):
-      let memberIndex: int = try:
+      let memberIndex: Natural = try:
             member.attr(name = "index").parseInt
           except ValueError:
             raise newException(exceptn = DataLoadingError,
