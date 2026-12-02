@@ -239,6 +239,8 @@ proc showRecipeInfo*(dialog: var GameDialog) {.raises: [], tags: [
       imageLabelButton(image = craftImage, label = $recipe.recipeType,
           tooltip = "Set crafting order (" & $recipe.recipeType & ")"):
         dialog = setRecipeDialog
+        setDialog(x = gameSettings.windowWidth.float / 6,
+            y = gameSettings.windowHeight.float / 10)
         craftAmount = 1
         maxAmount = try:
             checkRecipe(recipeIndex = recipe.index)
@@ -305,7 +307,7 @@ proc showSetRecipe*(dialog: var GameDialog) {.raises: [], tags: [
   ## Returns the modified parameter dialog. It is modified if any error
   ## happened.
   let
-    width: float = gameSettings.windowWidth.float / 2.0
+    width: float = gameSettings.windowWidth.float * 0.7
     windowName: string = recipe.name & " "
     height: float = (buttonHeight * 5) + 70 + (if workshops.len > 1:
         buttonHeight else: 0) + (if recipe.recipeType == craftType:
