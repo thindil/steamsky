@@ -333,7 +333,7 @@ proc showSetRecipe*(dialog: var GameDialog) {.raises: [], tags: [
       label(str = "Quality:")
       const qualities: array[5, string] = ["Poor", "Low", "Normal", "Good", "Excellent"]
       craftQuality = comboList(items = qualities, selected = craftQuality,
-          itemHeight = labelHeight.int, x = 200, y = 150,
+          itemHeight = labelHeight.int, x = (width / 2.0) - 10.0, y = 150,
           tooltip = "Desired quality of crafted item. Better quality raises difficulty of crafting, worse lowers.")
       # Show special properties setting
       setLayoutRowDynamic(height = buttonHeight, cols = 1)
@@ -341,7 +341,7 @@ proc showSetRecipe*(dialog: var GameDialog) {.raises: [], tags: [
       setLayoutRowDynamic2(height = buttonHeight.int, cols = 3, ratio = [0.4.cfloat,
           0.2, 0.4])
       var newBonus: Natural = comboList(items = bonuses, selected = bonus,
-          itemHeight = labelHeight.int, x = 200, y = 150,
+          itemHeight = labelHeight.int, x = (width * 0.4) - 10.0, y = 150,
           tooltip = "Optional special bonus for the crafted item. If you select any, you will need also to select a malus for it.")
       if newBonus != bonus:
         bonus = newBonus
@@ -351,7 +351,7 @@ proc showSetRecipe*(dialog: var GameDialog) {.raises: [], tags: [
         setMaluses(dialog = dialog)
       label(str = "<=>", alignment = centered)
       var newMalus: Natural = comboList(items = maluses, selected = malus,
-          itemHeight = labelHeight.int, x = 200, y = 150,
+          itemHeight = labelHeight.int, x = (width * 0.4) - 10.0, y = 150,
           tooltip = "Optional special malus for the crafted item. If you select any, you will need also to select a bonus for it.")
       if newMalus != malus:
         malus = newMalus
@@ -364,7 +364,7 @@ proc showSetRecipe*(dialog: var GameDialog) {.raises: [], tags: [
     if workshops.len > 1:
       label(str = "Workshop:")
       craftWorkshop = comboList(items = workshops, selected = craftWorkshop,
-          itemHeight = labelHeight.int, x = 380, y = 150)
+          itemHeight = labelHeight.int, x = width - 10.0, y = 150)
     # Show assign crew setting
     if option(label = "Don't assing anyone", selected = assign == noone,
         tooltip = "Don't assign anyone to the order. You can manually do it later, in ship info screen."):
@@ -375,7 +375,7 @@ proc showSetRecipe*(dialog: var GameDialog) {.raises: [], tags: [
     if option(label = "Assign selected member", selected = assign == selected):
       assign = selected
     worker = comboList(items = workers, selected = worker,
-        itemHeight = labelHeight.int, x = 380, y = 150,
+        itemHeight = labelHeight.int, x = width - 10.0, y = 150,
         tooltip = "Assign the crew member from the list. The sign + after name means that this crew member has needed skill, the sign ++ after name means that his/her needed skill is the best in the crew.")
     setLayoutRowDynamic(height = buttonHeight, cols = 2)
     setButtonStyle(field = textNormal, color = theme.colors[greenColor])
