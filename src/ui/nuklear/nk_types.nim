@@ -859,12 +859,9 @@ type
     ## Internal Nuklear type
   nk_plugin_free* = proc (handle: nk_handle; old: pointer) {.cdecl.}
     ## Internal Nuklear type
-  nk_allocator* {.importc: "struct nk_allocator", completeStruct.} = object
+  nk_allocator* {.importc: "struct nk_allocator".} = object
     ## Internal Nuklear type
-    alloc*: nk_plugin_alloc
-    free*: nk_plugin_free
-    userdata*: nk_handle
-  nk_buffer* {.importc: "struct nk_buffer", completeStruct.} = object
+  nk_buffer* {.importc: "struct nk_buffer".} = object
     ## Internal Nuklear type
   PNkBuffer* = ptr nk_buffer
     ## Pointer to nk_buffer type
