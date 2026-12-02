@@ -124,7 +124,7 @@ proc showRecipeInfo*(dialog: var GameDialog) {.raises: [], tags: [
   ##
   ## Returns the modified parameter dialog.
   let
-    width: float = gameSettings.windowWidth.float / 2.0
+    width: float = gameSettings.windowWidth.float * 0.6
     height: float = gameSettings.windowHeight.float - 100.0
     windowName: string = recipe.name
   updateDialog(width = width, height = height)
@@ -435,7 +435,7 @@ proc setRecipeInfo(data: int; dialog: var GameDialog) {.raises: [], tags: [
   ## * dialog - the current in-game dialog displayed on the screen
   ##
   ## Returns the modified parameter dialog.
-  setDialog(x = gameSettings.windowWidth.float / 4, y = gameSettings.windowHeight.float / 10)
+  setDialog(x = gameSettings.windowWidth.float / 5, y = gameSettings.windowHeight.float / 10)
   recipe = availableRecipes[data]
   craft = try:
       setRecipeData(recipeIndex = recipe.index)
