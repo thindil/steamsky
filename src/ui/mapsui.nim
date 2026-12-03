@@ -353,15 +353,15 @@ proc showMapMenu*(dialog: var GameDialog) {.raises: [], tags: [RootEffect],
     moveY = 1
     dialog = none
 
-  const
-    width: float = 550
-    windowName: string = "Map Menu"
-  let height: float = (3 * buttonHeight) + 60
+  const windowName: string = "Map Menu"
+  let
+    height: float = (3 * buttonHeight) + 60
+    width: float = (4 * buttonHeight) + 400
   updateDialog(width = width, height = height)
   window(name = windowName, x = dialogX, y = dialogY,
       w = width, h = height, flags = {windowBorder, windowTitle,
           windowNoScrollbar, windowMovable}):
-    setLayoutRowStatic(height = buttonHeight, cols = 6, ratio =
+    setLayoutRowStatic2(height = buttonHeight.int, cols = 6, ratio =
         [buttonHeight.cfloat, buttonHeight, buttonHeight, buttonHeight, 135, 230])
     imageButton(image = images[arrowUpLeft]):
       moveMap(direction = northwest)
@@ -388,8 +388,8 @@ proc showMapMenu*(dialog: var GameDialog) {.raises: [], tags: [RootEffect],
       centerX = skyBases[playerShip.homeBase].skyX
       centerY = skyBases[playerShip.homeBase].skyY
       closeMapMenu(dialog = dialog)
-    setLayoutRowStatic(height = buttonHeight, cols = 5, ratio =
-        [buttonHeight.cfloat, buttonHeight, buttonHeight, 175, 230])
+    setLayoutRowStatic2(height = buttonHeight.int, cols = 5, ratio =
+        [buttonHeight.cfloat, buttonHeight, buttonHeight, 140 + buttonHeight, 230])
     imageButton(image = images[arrowDownLeft]):
       moveMap(direction = southwest)
     imageButton(image = images[arrowDown]):
