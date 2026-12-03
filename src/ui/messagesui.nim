@@ -130,7 +130,7 @@ proc showMessages*(state: var GameState; dialog: var GameDialog) {.raises: [],
   if showOptions:
     const typesList: array[7, string] = ["All", "Combat", "Trade", "Orders",
         "Craft", "Others", "Missions"]
-    setLayoutRowDynamic(height = buttonHeight, cols = 2, ratio = [0.2.cfloat,
+    setLayoutRowDynamic2(height = buttonHeight.int, cols = 2, ratio = [0.2.cfloat,
         0.6])
     label(str = "Type:")
     messagesType = comboList(items = typesList, selected = messagesType,
@@ -139,7 +139,6 @@ proc showMessages*(state: var GameState; dialog: var GameDialog) {.raises: [],
     label(str = "Text:")
     editString(text = messageSearch, maxLen = 64,
         tooltip = "Search for messages that contain selected text")
-    setLayoutRowDynamic(height = buttonHeight, cols = 2, ratio = [0.2.cfloat, 0.6])
     label(str = "")
     labelButton(title = "Delete all messages"):
       dialog = setQuestion(question = "Are you sure you want to clear all messages?",
