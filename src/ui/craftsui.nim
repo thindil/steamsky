@@ -644,18 +644,19 @@ proc showCrafting*(state: var GameState; dialog: var GameDialog) {.raises: [],
           dialog = setError(message = "Can't set the tabs buttons.")
   # Show advanced options if needed
   if showOptions and hasOptions:
-    setLayoutRowDynamic(height = buttonHeight, cols = 2, ratio = [0.2.cfloat, 0.6])
+    setLayoutRowDynamic2(height = buttonHeight.int, cols = 2, ratio = [0.2.cfloat, 0.6])
+    let comboWidth: float = (gameSettings.windowWidth.float * 0.6) - 10.0
     label(str = "Name:")
     editString(text = nameSearch, maxLen = 64,
         tooltip = "Search for the selected recipe.")
     label(str = "Show:")
     const recipesTypes: array[3, string] = ["All", "Craftable only", "Non-craftable only"]
     typeIndex = comboList(items = recipesTypes, selected = typeIndex,
-        itemHeight = labelHeight.int, x = 200, y = 150,
+        itemHeight = labelHeight.int, x = comboWidth, y = 150,
         tooltip = "Show only the selected type of recipes.")
     label(str = "Workshop:")
     workshopType = comboList(items = workshopsList, selected = workshopType,
-        itemHeight = labelHeight.int, x = 400, y = 150,
+        itemHeight = labelHeight.int, x = comboWidth, y = 150,
         tooltip = "Show only recipes craftable in the selected workshop.")
   let tableHeight: float = gameSettings.windowHeight.float - 50 - (if showOptions: 135 else: 0) -
       gameSettings.messagesPosition.float
