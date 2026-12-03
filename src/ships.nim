@@ -297,7 +297,7 @@ proc loadShips*(fileName: Path) {.raises: [DataLoadingError],
             initProtoShipData()
         else:
           initProtoShipData()
-      var attribute: string = shipNode.attr(name = "name")
+      var attribute: XmlAttribute = shipNode.attr(name = "name")
       if attribute.len > 0:
         ship.name = attribute
       loadShipModules(shipNode = shipNode, shipAction = shipAction,
@@ -436,7 +436,7 @@ proc loadShips*(fileName: Path) {.raises: [DataLoadingError],
       if attribute.len > 0:
         ship.owner = attribute
       for recipe in shipNode.findAll(tag = "recipe"):
-        let recipeIndex: string = recipe.attr(name = "index")
+        let recipeIndex: RecipeIndex = recipe.attr(name = "index")
         if not recipesList.contains(key = recipeIndex):
           raise newException(exceptn = DataLoadingError,
             message = "Can't " & $shipAction & " ship '" & $shipIndex &
@@ -552,7 +552,7 @@ proc damageModule*(ship: var ShipRecord; moduleIndex: Natural; damage: Positive;
         if ship.crew == playerShip.crew:
           death(memberIndex = 0, reason = deathReason, ship = playerShip)
       of ModuleType.turret:
-        let weaponIndex: int = ship.modules[moduleIndex].gunIndex
+        let weaponIndex: ExtendedNatural = ship.modules[moduleIndex].gunIndex
         if weaponIndex > -1:
           ship.modules[weaponIndex].durability = 0
           removeGun(moduleIndex2 = weaponIndex, ship = ship)
@@ -809,7 +809,7 @@ proc createShip*(protoIndex: Positive; name: string; x: MapXRange; y: MapYRange;
     var
       gunAssigned: bool = false
       amount: Natural = 0
-      hullIndex: int = -1
+      hullIndex: ExtendedNatural = -1
     for index, module in result.modules.mpairs:
       if module.mType == ModuleType2.turret:
         for index2, module2 in result.modules:
