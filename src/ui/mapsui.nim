@@ -708,7 +708,7 @@ proc showButtons(dialog: var GameDialog; state: var GameState) {.raises: [], tag
     if playerShip.speed == docked or playerShip.destinationX == 0:
       setLayoutRowDynamic(height = tabHeight, cols = 1)
     else:
-      setLayoutRowDynamic(height = tabHeight, cols = 2, ratio = [0.75.cfloat, 0.25])
+      setLayoutRowDynamic2(height = tabHeight.int, cols = 2, ratio = [0.75.cfloat, 0.25])
     labelButton(title = "Ship orders", tooltip = "Show available orders for your ship."):
       setDialog(y = gameSettings.windowHeight.float / 7)
       dialog = ordersDialog
@@ -724,7 +724,7 @@ proc showButtons(dialog: var GameDialog; state: var GameState) {.raises: [], tag
       playerShip.speed = (comboList(items = shipSpeeds,
           selected = playerShip.speed.ord - 1, itemHeight = labelHeight.int, x = 200, y = 50,
           tooltip = "Set speed for your ship. The faster you move, the more fuel used. But faster movement has bigger chance to evade enemies.") + 1).ShipSpeed
-      setLayoutRowStatic(height = tabHeight, cols = 3, ratio =
+      setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio =
         [(buttonHeight + 5).cfloat, (buttonHeight + 5), (buttonHeight + 5)])
       imageButton(image = images[arrowUpLeft],
           tooltip = "Move ship up and left"):
