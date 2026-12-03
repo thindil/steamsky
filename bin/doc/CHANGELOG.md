@@ -52,6 +52,7 @@ All notable changes to this project will be documented in this file.
 - Special crafting feature related to chance to take damage for items should
   be available only for selected types of items
 - Setting special features for crafting
+- The look of the map's menu dialog
 
 ## [12.9] - 2026-11-01
 
