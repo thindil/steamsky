@@ -118,9 +118,9 @@ proc showBaseInfo*(dialog: var GameDialog) {.raises: [], tags: [
       if baseIndex == playerShip.homeBase:
         colorLabel(str = "It is your home base.", color = theme.colors[cyanColor])
       if skyBases[baseIndex].reputation.level == 0:
-        setLayoutRowDynamic2(height = labelHeight.int, cols = 2, ratio = [0.3.cfloat, 0.3])
+        setLayoutRowDynamic(height = labelHeight, cols = 2)
         label(str = "Reputation:")
-        colorLabel(str = "Unknown", color = theme.colors[goldenColor])
+        colorLabel(str = "You are unknown here", color = theme.colors[goldenColor])
       else:
         setLayoutRowDynamic2(height = labelHeight.int, cols = 3, ratio = [0.3.cfloat,
             0.35, 0.35])
