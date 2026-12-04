@@ -850,11 +850,6 @@ type
     ## Internal Nuklear type
     active*: nk_bool
     offset*: nk_size
-  nk_plugin_alloc* = proc (handle: nk_handle; old: pointer;
-      size: nk_size): pointer {.cdecl.}
-    ## Internal Nuklear type
-  nk_plugin_free* = proc (handle: nk_handle; old: pointer) {.cdecl.}
-    ## Internal Nuklear type
   nk_allocator* {.importc: "struct nk_allocator".} = object
     ## Internal Nuklear type
   nk_buffer* {.importc: "struct nk_buffer".} = object
