@@ -49,7 +49,7 @@ proc showBaseInfo*(dialog: var GameDialog) {.raises: [], tags: [
     width: float = gameSettings.windowWidth.float * 0.6
   var height: float = (labelHeight * 2) + buttonHeight + 60
   if base.visited.year > 0:
-    height += (labelHeight * 7)
+    height += (labelHeight * 6)
   updateDialog(width = width, height = height)
   window(name = windowName, x = dialogX, y = dialogY, w = width, h = height,
       flags = {windowBorder, windowTitle, windowNoScrollbar, windowMovable}):
