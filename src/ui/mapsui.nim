@@ -1058,7 +1058,8 @@ proc showMap*(state: var GameState; dialog: var GameDialog) {.raises: [],
   setLayoutRowDynamic(height = mapButtonHeight, cols = 5)
   imageButtonCentered(image = images[mapMenuIcon],
       tooltip = "Show the map movement menu."):
-    setDialog(x = gameSettings.windowWidth.float / 5)
+    setDialog(x = gameSettings.windowWidth.float / 5,
+        y = gameSettings.windowHeight.float - gameSettings.messagesPosition.float)
     dialog = mapMenuDialog
   imageButtonCentered(image = images[contract2Icon],
       tooltip = "Make the map smaller by one row."):
