@@ -215,15 +215,15 @@ proc loadPlayerShip*(saveData: XmlNode) {.raises: [ValueError],
     playerShip.crew = @[]
     for module in shipNode.findAll(tag = "module"):
       let
-        name: string = module.attr(name = "name")
-        protoIndex: int = module.attr(name = "index").parseInt
+        name: XmlAttribute = module.attr(name = "name")
+        protoIndex: Natural = module.attr(name = "index").parseInt
         weight: Positive = module.attr(name = "weight").parseInt
         modDur: Natural = module.attr(name = "durability").parseInt
         maxDur: Positive = module.attr(name = "maxdurability").parseInt
       var
         owners: seq[int] = @[]
         upgradeAction: ShipUpgrade = none
-        upgradeProgress: int = 0
+        upgradeProgress: Natural = 0
         mType: ModuleType2 = ModuleType2.any
       if module.attr(name = "owner") == "":
         for owner in module.findAll(tag = "owner"):
@@ -294,7 +294,7 @@ proc loadPlayerShip*(saveData: XmlNode) {.raises: [ValueError],
           mType = parseEnum[ModuleType2](s = module.attr(name = "mtype"))
       var
         data: array[1..3, int] = [0, 0, 0]
-        dataIndex: int = 1
+        dataIndex: Positive = 1
       case mType
       of ModuleType2.any:
         for modData in module.findAll(tag = "data"):
