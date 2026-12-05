@@ -55,6 +55,7 @@ All notable changes to this project will be documented in this file.
   be available only for selected types of items
 - Setting special features for crafting
 - The look of the map's menu dialog
+- Size of last messages window in the known bases list screen
 
 ## [12.9] - 2026-11-01
 
