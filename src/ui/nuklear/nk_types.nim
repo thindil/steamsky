@@ -846,10 +846,6 @@ type
     tables*: ptr nk_table
   PNkWindow* = ptr nk_window
     ## Pointer to nk_window structure
-  nk_buffer_marker* = object
-    ## Internal Nuklear type
-    active*: nk_bool
-    offset*: nk_size
   nk_allocator* {.importc: "struct nk_allocator".} = object
     ## Internal Nuklear type
   nk_buffer* {.importc: "struct nk_buffer".} = object
@@ -864,7 +860,7 @@ type
     ## Internal Nuklear type
   nk_plugin_copy* = proc (handle: nk_handle; text: cstring; len: cint) {.cdecl.}
     ## Internal Nuklear type
-  nk_clipboard* {.importc: "struct nk_clipboard", completeStruct.} = object
+  nk_clipboard* {.importc: "struct nk_clipboard".} = object
     ## Internal Nuklear type
     userdata*: nk_handle
     copy*: nk_plugin_copy
@@ -882,7 +878,7 @@ type
   nk_font* {.importc: "struct nk_font".} = object
     ## Internal Nuklear type
     handle*: PNkUserFont
-  nk_font_atlas* {.importc: "struct nk_font_atlas", completeStruct.} = object
+  nk_font_atlas* {.importc: "struct nk_font_atlas".} = object
     ## Internal Nuklear type
     pixel: pointer
     tex_width, tex_height: cint
