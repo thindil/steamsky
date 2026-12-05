@@ -347,7 +347,7 @@ proc loadPlayerShip*(saveData: XmlNode) {.raises: [ValueError],
             upgradeProgress = upgradeProgress, upgradeAction = upgradeAction))
       of workshop:
         var
-          craftingIndex: string = ""
+          craftingIndex: RecipeIndex = ""
           craftingTime, craftingAmount: int = 0
           craftingQuality: ObjectQuality = normal
           craftingBonus: CraftBonuses = none
@@ -386,7 +386,7 @@ proc loadPlayerShip*(saveData: XmlNode) {.raises: [ValueError],
             maxDurability = maxDur, owner = owners,
             upgradeProgress = upgradeProgress, upgradeAction = upgradeAction))
       of trainingRoom:
-        var trainedSkill: int = 0
+        var trainedSkill: Natural = 0
         for modData in module.findAll(tag = "data"):
           if dataIndex == 1:
             trainedSkill = modData.attr(name = "value").parseInt
@@ -398,7 +398,7 @@ proc loadPlayerShip*(saveData: XmlNode) {.raises: [ValueError],
             upgradeProgress = upgradeProgress, upgradeAction = upgradeAction,
             trainedSkill = trainedSkill))
       of turret:
-        var gunIndex: int = -1
+        var gunIndex: ExtendedNatural = -1
         for modData in module.findAll(tag = "data"):
           if dataIndex == 1:
             gunIndex = modData.attr(name = "value").parseInt - 1
@@ -410,8 +410,8 @@ proc loadPlayerShip*(saveData: XmlNode) {.raises: [ValueError],
             gunIndex = gunIndex))
       of gun:
         var
-          damage: int = 0
-          ammoIndex: int = -1
+          damage: Positive = 1
+          ammoIndex: ExtendedNatural = -1
         for modData in module.findAll(tag = "data"):
           case dataIndex
           of 1:
