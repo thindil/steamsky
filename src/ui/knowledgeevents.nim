@@ -180,7 +180,7 @@ proc showEventsInfo*(dialog: var GameDialog; height: float) {.raises: [],
   ## happened.
   # No events
   if knownEventsList.len == 0:
-    setLayoutRowDynamic(height = height + 5, cols = 1)
+    setLayoutRowDynamic(height = height + 9, cols = 1)
     group(title = "KnowledgeEvents", flags = {windowNoFlags}):
       if dialog != none:
         windowDisable()
@@ -200,7 +200,7 @@ proc showEventsInfo*(dialog: var GameDialog; height: float) {.raises: [],
     ratio: array[4, cfloat] = [200.cfloat, 100, 150, 350]
 
   table(name = "EventsTable", xScroll = xOffset, headers = headers,
-      ratio = ratio, tableTooltip = "events", tableHeight = height - 10,
+      ratio = ratio, tableTooltip = "events", tableHeight = height,
       headerCode = sortEvents):
     # Show the list of known events
     for event in knownEventsList:
