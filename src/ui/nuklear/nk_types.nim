@@ -827,23 +827,12 @@ type
     buffer*: array[nkMaxNumberBuffer, char]
     name*: nk_hash
     seq*, old*: cuint
-  nk_window* {.importc: "struct nk_window", completeStruct.} = object
+  nk_window* {.importc: "struct nk_window".} = object
     ## Internal Nuklear type
     layout*: PNkPanel
-    popup*: nk_popup_state
-    parent*, next*, prev*: PNkWindow
-    bounds*: nk_rect
-    seq*, scrolled*, table_count: cuint
-    flags*: nk_flags
     buffer*: nk_command_buffer
     edit*: nk_edit_state
     property*: nk_property_state
-    scrollbar*: nk_scroll
-    name*: nk_hash
-    name_string*: array[nkWindowMaxName, char]
-    scrollbar_hiding_timer*: cfloat
-    widgets_disabled*: nk_bool
-    tables*: ptr nk_table
   PNkWindow* = ptr nk_window
     ## Pointer to nk_window structure
   nk_allocator* {.importc: "struct nk_allocator".} = object
@@ -852,7 +841,7 @@ type
     ## Internal Nuklear type
   PNkBuffer* = ptr nk_buffer
     ## Pointer to nk_buffer type
-  nk_table* {.importc: "struct nk_table", completeStruct.} = object
+  nk_table* {.importc: "struct nk_table".} = object
     ## Internal Nuklear type
   nk_text_edit* {.importc: "struct nk_text_edit".} = object
     ## Internal Nuklear type
