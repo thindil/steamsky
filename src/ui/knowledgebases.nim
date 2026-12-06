@@ -326,7 +326,7 @@ proc showBasesInfo*(dialog: var GameDialog; height: float) {.raises: [], tags: [
   var tableHeight: float = height
   if showOptions:
     tableHeight -= ((buttonHeight * 2) + 17)
-    setLayoutRowStatic(height = buttonHeight, cols = 6, ratio = [50.cfloat, 150,
+    setLayoutRowStatic2(height = buttonHeight.int, cols = 6, ratio = [50.cfloat, 150,
         75, 150, 75, 150])
     label(str = "Type:")
     basesType = comboList(items = basesTList, selected = basesType,
@@ -340,7 +340,7 @@ proc showBasesInfo*(dialog: var GameDialog; height: float) {.raises: [], tags: [
     basesOwner = comboList(items = basesOwners, selected = basesOwner,
         itemHeight = labelHeight.int, x = 150, y = 150,
         tooltip = "Show only the selected owner bases")
-    setLayoutRowDynamic(height = buttonHeight, cols = 2, ratio = [0.2.cfloat, 0.8])
+    setLayoutRowDynamic2(height = buttonHeight.int, cols = 2, ratio = [0.2.cfloat, 0.8])
     label(str = "Name:")
     editString(text = nameSearch, maxLen = 64,
         tooltip = "Search for a base with the selected name")
