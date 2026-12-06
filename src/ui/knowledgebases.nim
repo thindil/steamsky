@@ -47,13 +47,13 @@ proc showBaseInfo*(dialog: var GameDialog) {.raises: [], tags: [
     base: BaseRecord = skyBases[baseIndex]
     windowName: string = base.name
     width: float = gameSettings.windowWidth.float * 0.6
-  var height: float = (labelHeight * 2) + buttonHeight + 60
+  var height: float = (buttonHeight * 3) + 60
   if base.visited.year > 0:
-    height += (labelHeight * 6)
+    height += (buttonHeight * 6) - 10
   updateDialog(width = width, height = height)
   window(name = windowName, x = dialogX, y = dialogY, w = width, h = height,
       flags = {windowBorder, windowTitle, windowNoScrollbar, windowMovable}):
-    setLayoutRowDynamic2(height = labelHeight.int, cols = 5, ratio = [0.5.cfloat,
+    setLayoutRowDynamic2(height = buttonHeight.int, cols = 5, ratio = [0.5.cfloat,
         0.1, 0.1, 0.1, 0.1])
     label(str = "Coordinates")
     label(str = "X:")
@@ -61,10 +61,10 @@ proc showBaseInfo*(dialog: var GameDialog) {.raises: [], tags: [
     label(str = "Y:")
     colorLabel(str = $base.skyY, color = theme.colors[goldenColor])
     if base.visited.year == 0:
-      setLayoutRowDynamic(height = labelHeight, cols = 1)
+      setLayoutRowDynamic(height = buttonHeight, cols = 1)
       colorLabel(str = "Not visited yet.", color = theme.colors[redColor])
     else:
-      setLayoutRowDynamic(height = labelHeight, cols = 2)
+      setLayoutRowDynamic(height = buttonHeight, cols = 2)
       label(str = "Last visited:")
       colorLabel(str = formattedTime(time = base.visited),
           color = theme.colors[goldenColor])
@@ -73,13 +73,13 @@ proc showBaseInfo*(dialog: var GameDialog) {.raises: [], tags: [
       if population > empty and base.reputation.level > -25:
         timeDiff = 30 - daysDifference(dateToCompare = base.recruitDate)
         if timeDiff > 0:
-          setLayoutRowDynamic2(height = labelHeight.int, cols = 3,
+          setLayoutRowDynamic2(height = buttonHeight.int, cols = 3,
               ratio = [0.7.cfloat, 0.1, 0.2])
           label(str = "New recruits available in")
           colorLabel(str = $timeDiff, color = theme.colors[goldenColor])
           label(str = "days.")
         else:
-          setLayoutRowDynamic(height = labelHeight, cols = 1)
+          setLayoutRowDynamic(height = buttonHeight, cols = 1)
           colorLabel(str = "New recruits available now.",
               color = theme.colors[greenColor])
       else:
@@ -88,13 +88,13 @@ proc showBaseInfo*(dialog: var GameDialog) {.raises: [], tags: [
       if population > empty and base.reputation.level > -25:
         timeDiff = daysDifference(dateToCompare = base.askedForEvents)
         if timeDiff < 7:
-          setLayoutRowDynamic2(height = labelHeight.int, cols = 3,
+          setLayoutRowDynamic2(height = buttonHeight.int, cols = 3,
               ratio = [0.7.cfloat, 0.1, 0.2])
           label(str = "You asked for events")
           colorLabel(str = $timeDiff, color = theme.colors[goldenColor])
           label(str = "days ago.")
         else:
-          setLayoutRowDynamic(height = labelHeight, cols = 1)
+          setLayoutRowDynamic(height = buttonHeight, cols = 1)
           colorLabel(str = "You can ask for events again",
               color = theme.colors[greenColor])
       else:
@@ -103,13 +103,13 @@ proc showBaseInfo*(dialog: var GameDialog) {.raises: [], tags: [
       if population > empty and base.reputation.level > -1:
         timeDiff = 7 - daysDifference(dateToCompare = base.missionsDate)
         if timeDiff > 0:
-          setLayoutRowDynamic2(height = labelHeight.int, cols = 3,
+          setLayoutRowDynamic2(height = buttonHeight.int, cols = 3,
               ratio = [0.7.cfloat, 0.1, 0.2])
           label(str = "New missions available in")
           colorLabel(str = $timeDiff, color = theme.colors[goldenColor])
           label(str = "days.")
         else:
-          setLayoutRowDynamic(height = labelHeight, cols = 1)
+          setLayoutRowDynamic(height = buttonHeight, cols = 1)
           colorLabel(str = "New missions available now.",
               color = theme.colors[greenColor])
       else:
@@ -118,11 +118,11 @@ proc showBaseInfo*(dialog: var GameDialog) {.raises: [], tags: [
       if baseIndex == playerShip.homeBase:
         colorLabel(str = "It is your home base.", color = theme.colors[cyanColor])
       if skyBases[baseIndex].reputation.level == 0:
-        setLayoutRowDynamic(height = labelHeight, cols = 2)
+        setLayoutRowDynamic(height = buttonHeight, cols = 2)
         label(str = "Reputation:")
         colorLabel(str = "You are unknown here", color = theme.colors[goldenColor])
       else:
-        setLayoutRowDynamic2(height = labelHeight.int, cols = 3, ratio = [0.3.cfloat,
+        setLayoutRowDynamic2(height = buttonHeight.int, cols = 3, ratio = [0.3.cfloat,
             0.35, 0.35])
         label(str = "Reputation:")
         let reputationText: string = getReputationText(
