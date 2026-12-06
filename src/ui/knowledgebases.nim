@@ -376,6 +376,8 @@ proc showBasesInfo*(dialog: var GameDialog; height: float) {.raises: [], tags: [
         continue
       if basesOwner > 0 and (not base.visited or basesOwners[basesOwner] != base.owner):
         continue
+      if basesType > 0 and (not base.visited or basesTList[basesType] != base.baseType):
+        continue
       if not isStartingRow():
         continue
       if base.visited:
