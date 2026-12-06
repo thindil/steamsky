@@ -468,7 +468,7 @@ proc loadPlayerShip*(saveData: XmlNode) {.raises: [ValueError],
       of harpoonGun:
         var
           duration: Natural = 0
-          harpoonIndex: int = -1
+          harpoonIndex: ExtendedNatural = -1
         for modData in module.findAll(tag = "data"):
           case dataIndex
           of 1:
@@ -486,11 +486,11 @@ proc loadPlayerShip*(saveData: XmlNode) {.raises: [ValueError],
             duration = duration, harpoonIndex = harpoonIndex))
     for cargo in shipNode.findAll(tag = "cargo"):
       let
-        protoIndex: int = cargo.attr(name = "index").parseInt
+        protoIndex: Natural = cargo.attr(name = "index").parseInt
         amount: Natural = cargo.attr(name = "amount").parseInt
-        name: string = cargo.attr(name = "name")
-        itemDurability: int = cargo.attr(name = "durability").parseInt
-        price: int = (if cargo.attr(name = "price").len ==
+        name: ObjectName = cargo.attr(name = "name")
+        itemDurability: ItemsDurability = cargo.attr(name = "durability").parseInt
+        price: Natural = (if cargo.attr(name = "price").len ==
             0: 0 else: cargo.attr(name = "price").parseInt)
         quality: ObjectQuality = (if cargo.attr(name = "quality").len ==
             0: normal else: parseEnum[ObjectQuality](s = cargo.attr(
