@@ -183,7 +183,7 @@ proc showMissionsInfo*(dialog: var GameDialog; height: float) {.raises: [],
   ## happened.
   # No missions
   if missionsUIList.len == 0:
-    setLayoutRowDynamic(height = height + 5, cols = 1)
+    setLayoutRowDynamic(height = height + 9, cols = 1)
     group(title = "KnowledgeMissions", flags = {windowNoFlags}):
       if dialog != none:
         windowDisable()
@@ -205,7 +205,7 @@ proc showMissionsInfo*(dialog: var GameDialog; height: float) {.raises: [],
     ratio: array[5, cfloat] = [200.cfloat, 100, 150, 250, 150]
 
   table(name = "MissionsTable", xScroll = xOffset, headers = headers,
-      ratio = ratio, tableTooltip = "missions", tableHeight = height - 10,
+      ratio = ratio, tableTooltip = "missions", tableHeight = height,
       headerCode = sortMissions):
     # Show the list of accepted missions
     for mission in missionsUIList:
