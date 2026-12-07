@@ -67,24 +67,24 @@ proc showStatistics*(state: var GameState; dialog: var GameDialog) {.raises: [],
         title: "Crafting orders finished:",
         tooltip: "The total amount of crafting orders finished in this game")]
 
-    setLayoutRowDynamic(height = labelHeight, cols = 2, ratio = [0.6.cfloat, 0.4])
+    setLayoutRowDynamic2(height = buttonHeight.int, cols = 2, ratio = [0.6.cfloat, 0.4])
     for index, stat in statsData:
       addStatistic(title = stat.title, value = statisticsValues[index],
           tooltip = stat.tooltip)
     # Show crafting table
     if finishedCrafts.len > 0:
-      setLayoutRowDynamic(height = labelHeight, cols = 2, ratio = [0.7.cfloat, 0.3])
+      setLayoutRowDynamic2(height = buttonHeight.int, cols = 2, ratio = [0.7.cfloat, 0.3])
       colorLabel(str = "Name", color = theme.colors[goldenColor])
       colorLabel(str = "Amount", color = theme.colors[goldenColor])
       for craft in finishedCrafts:
         label(str = craft.name)
         label(str = $craft.amount)
     # Show completed missions statistics
-    setLayoutRowDynamic(height = labelHeight, cols = 2, ratio = [0.6.cfloat, 0.4])
+    setLayoutRowDynamic2(height = buttonHeight.int, cols = 2, ratio = [0.6.cfloat, 0.4])
     addStatistic(title = "Missions completed:", value = statisticsValues[6],
         tooltip = "The total amount of missions finished in this game")
     if finishedMissions.len > 0:
-      setLayoutRowDynamic(height = labelHeight, cols = 2, ratio = [0.7.cfloat, 0.3])
+      setLayoutRowDynamic2(height = buttonHeight.int, cols = 2, ratio = [0.7.cfloat, 0.3])
       colorLabel(str = "Name", color = theme.colors[goldenColor])
       colorLabel(str = "Amount", color = theme.colors[goldenColor])
       for mission in finishedMissions:
