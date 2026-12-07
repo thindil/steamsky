@@ -31,6 +31,7 @@ All notable changes to this project will be documented in this file.
 - Better looking setting the crafting recipe's dialog
 - Starting position of the map's menu's dialog
 - Better looking the dialog with information about known bases
+- Better looking the game statistics screen
 
 ### Fixed
 - Selecting the proper workshop from their list when showing crafting recipes
