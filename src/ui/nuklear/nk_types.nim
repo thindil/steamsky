@@ -820,13 +820,9 @@ type
     seq*, old*: cuint
     scrollbar*: nk_scroll
     mode*, single_line*: uint8
-  nk_property_state* {.importc: "struct nk_property_state",
-      completeStruct.} = object
+  nk_property_state* {.importc: "struct nk_property_state".} = object
     ## Internal Nuklear type
-    active*, prev*, length*, cursor*, select_start*, select_end*, state*: cint
-    buffer*: array[nkMaxNumberBuffer, char]
-    name*: nk_hash
-    seq*, old*: cuint
+    active*: cint
   nk_window* {.importc: "struct nk_window".} = object
     ## Internal Nuklear type
     layout*: PNkPanel
