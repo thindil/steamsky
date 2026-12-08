@@ -478,7 +478,7 @@ proc showTrade*(state: var GameState; dialog: var GameDialog) {.raises: [],
     updateData = false
   # Show advanced options if needed
   if showOptions:
-    setLayoutRowDynamic(height = buttonHeight, cols = 2, ratio = [0.1.cfloat, 0.5])
+    setLayoutRowDynamic2(height = buttonHeight.int, cols = 2, ratio = [0.1.cfloat, 0.5])
     label(str = "Type:")
     typeIndex = comboList(items = typesList, selected = typeIndex,
         itemHeight = labelHeight.int, x = (gameSettings.windowWidth.float *
@@ -487,7 +487,7 @@ proc showTrade*(state: var GameState; dialog: var GameDialog) {.raises: [],
     editString(text = nameSearch, maxLen = 64,
         tooltip = "Enter a name of an item which you looking for")
   # Show information about money owned by the player and the base
-  setLayoutRowStatic(height = labelHeight, cols = moneyWidth.len,
+  setLayoutRowStatic2(height = buttonHeight.int, cols = moneyWidth.len,
       ratio = moneyWidth)
   for index, text in moneyText:
     if index mod 2 == 0:
@@ -495,7 +495,7 @@ proc showTrade*(state: var GameState; dialog: var GameDialog) {.raises: [],
     else:
       colorLabel(str = text, color = theme.colors[goldenColor])
   # Show information about free cargo space in the player's ship
-  setLayoutRowStatic(height = labelHeight, cols = cargoWidth.len,
+  setLayoutRowStatic2(height = buttonHeight.int, cols = cargoWidth.len,
       ratio = cargoWidth)
   for index, text in cargoText:
     if index mod 2 == 0:
