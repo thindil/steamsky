@@ -154,6 +154,7 @@ type
   RewardMultiplier* = range[0.0..2.0] ## The range of multiplier for missions reward
   ExtendedNatural* = range[-1..Natural.high] ## Extended Natural range, with -1
   ExtendedNegative* = range[int.low..0] ## Extended negative numbers range, with 0
+  AttributeRange* = range[1..50] ## The range of attributes levels
 
   AttributesArray* = array[1..2, Natural] ## 1 - Attribute level, 2 - Attribute experience
   EquipmentArray* = array[EquipmentLocations, ExtendedNatural] ## The equipment of mobs
