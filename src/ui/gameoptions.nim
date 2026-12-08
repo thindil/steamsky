@@ -271,7 +271,7 @@ proc showOptions*(state: var GameState; dialog: var GameDialog) {.raises: [],
           tooltip: "set half speed for the ship."), KeyTexts(
           label: "Set full speed for ship",
           tooltip: "set full speed for the ship.")]
-      setLayoutRowDynamic(height = buttonHeight, cols = 3, ratio = [0.4.cfloat,
+      setLayoutRowDynamic2(height = buttonHeight.int, cols = 3, ratio = [0.4.cfloat,
           0.25, 0.05])
       for index, key in movementKeysOptions.mpairs:
         addAccelerator(label = keysTexts[index].label & ":",
@@ -310,7 +310,7 @@ proc showOptions*(state: var GameState; dialog: var GameDialog) {.raises: [],
           label: "Quit from game", tooltip: "quit from the game"), KeyTexts(
           label: "Resign from game", tooltip: "resign from the game."),
           KeyTexts(label: "Show menu", tooltip: "show main menu.")]
-      setLayoutRowDynamic(height = buttonHeight, cols = 3, ratio = [0.4.cfloat,
+      setLayoutRowDynamic2(height = buttonHeight.int, cols = 3, ratio = [0.4.cfloat,
           0.25, 0.05])
       for index, key in menuKeysOptions.mpairs:
         addAccelerator(label = keysTexts[index].label & ":",
@@ -362,7 +362,7 @@ proc showOptions*(state: var GameState; dialog: var GameDialog) {.raises: [],
           KeyTexts(label: "Zoom in map", tooltip: "zoom in map."), KeyTexts(
           label: "Zoom out map", tooltip: "zoom out map."), KeyTexts(
           label: "Show move map options", tooltip: "show move map options.")]
-      setLayoutRowDynamic(height = buttonHeight, cols = 3, ratio = [0.4.cfloat,
+      setLayoutRowDynamic2(height = buttonHeight.int, cols = 3, ratio = [0.4.cfloat,
           0.25, 0.05])
       for index, key in mapKeysOptions.mpairs:
         addAccelerator(label = keysTexts[index].label & ":",
@@ -410,7 +410,7 @@ proc showOptions*(state: var GameState; dialog: var GameDialog) {.raises: [],
       addCheckbox(label = "Full screen mode:",
           option = interfaceOptions[4],
           tooltip = "Run the game in full screen mode.")
-      setLayoutRowDynamic(height = buttonHeight, cols = 3, ratio = [0.5.cfloat,
+      setLayoutRowDynamic2(height = buttonHeight.int, cols = 3, ratio = [0.5.cfloat,
           0.25, 0.05])
       addAccelerator(label = "Full screen shortcut:",
           tooltip = "Key used to switch full screen mode.",
@@ -451,7 +451,7 @@ proc showOptions*(state: var GameState; dialog: var GameDialog) {.raises: [],
           tooltip: "Place where are game documentation files."),
           KeyTexts(label: "Modifications directory path:",
           tooltip: "Place where you should put all modifications files.")]
-      setLayoutRowDynamic(height = labelHeight, cols = 2)
+      setLayoutRowDynamic(height = buttonHeight, cols = 2)
       for index, path in pathsOptions:
         label(str = pathsTexts[index].label, tooltip = pathsTexts[index].tooltip)
         label(str = path, tooltip = pathsTexts[index].tooltip)
