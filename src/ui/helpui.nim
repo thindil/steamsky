@@ -64,7 +64,7 @@ proc showHelp*(state: var GameState; dialog: var GameDialog) {.raises: [],
       var ratio: seq[cfloat] = @[]
       for lbl in row:
         ratio.add(y = lbl.width)
-      setLayoutRowStatic(height = labelHeight, cols = row.len, ratio = ratio)
+      setLayoutRowStatic2(height = labelHeight.int, cols = row.len, ratio = ratio)
       for lbl in row:
         case lbl.tag
         of none:
