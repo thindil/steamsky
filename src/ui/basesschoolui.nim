@@ -46,15 +46,15 @@ proc showSchool*(state: var GameState; dialog: var GameDialog) {.raises: [],
     if dialog != none:
       windowDisable()
     # Show information about money owned by the player
-    setLayoutRowStatic(height = labelHeight, cols = moneyWidth.len,
+    setLayoutRowStatic2(height = buttonHeight.int, cols = moneyWidth.len,
         ratio = moneyWidth)
     for index, text in moneyText:
       if index mod 2 == 0:
         label(str = text)
       else:
         colorLabel(str = text, color = theme.colors[goldenColor])
-    setLayoutRowStatic(height = buttonHeight, cols = 4, ratio = [200.cfloat,
-        200, 50, 250])
+    setLayoutRowStatic2(height = buttonHeight.int, cols = 4, ratio = [200.cfloat,
+        200, 50, 300])
     labelButton(title = "Train", tooltip = "Train the selected skill of the selected crew member"):
       try:
         trainSkill(memberIndex = crewIndex, skillIndex = skillsIndexes[
