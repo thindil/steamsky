@@ -195,7 +195,7 @@ proc showRecruitInfo*(dialog: var GameDialog) {.raises: [], tags: [
   let
     recruit: RecruitData = skyBases[setui.baseIndex].recruits[recruitIndex]
     windowName: string = recruit.name
-    height: float = labelHeight * 17
+    height: float = buttonHeight * 12
   setDialog(x = gameSettings.windowWidth.float / 4,
       y = gameSettings.windowHeight.float / 5)
   updateDialog(width = width, height = height)
@@ -221,7 +221,7 @@ proc showRecruitInfo*(dialog: var GameDialog) {.raises: [], tags: [
       case currentTab
       # General info about the selected recruit
       of 0:
-        setLayoutRowDynamic(height = labelHeight, cols = 2)
+        setLayoutRowDynamic(height = buttonHeight, cols = 2)
         label(str = "Gender:")
         colorLabel(str = if recruit.gender == 'M': "Male" else: "Female",
             color = theme.colors[goldenColor])
@@ -238,7 +238,7 @@ proc showRecruitInfo*(dialog: var GameDialog) {.raises: [], tags: [
       # Statistics of the selected recruit
       of 1:
         for index, attrib in recruit.attributes:
-          setLayoutRowDynamic(height = buttonHeight, cols = 3, ratio = [
+          setLayoutRowDynamic2(height = buttonHeight.int, cols = 3, ratio = [
               0.6.cfloat, 0.3, 0.1])
           label(str = attributesList[index].name & ":")
           colorLabel(str = getAttributeLevelName(
@@ -255,7 +255,7 @@ proc showRecruitInfo*(dialog: var GameDialog) {.raises: [], tags: [
       of 2:
         for skill in recruit.skills:
           try:
-            setLayoutRowDynamic(height = buttonHeight, cols = 3, ratio = [
+            setLayoutRowDynamic2(height = buttonHeight.int, cols = 3, ratio = [
                 0.6.cfloat, 0.3, 0.1])
             label(str = skillsList[skill.index].name & ":")
             colorLabel(str = getSkillLevelName(skillLevel = skill.level),
@@ -274,7 +274,7 @@ proc showRecruitInfo*(dialog: var GameDialog) {.raises: [], tags: [
       of 3:
         for index, item in recruit.equipment:
           if item > -1:
-            setLayoutRowDynamic(height = labelHeight, cols = 2, ratio = [
+            setLayoutRowDynamic2(height = buttonHeight.int, cols = 2, ratio = [
                 0.3.cfloat, 0.7])
             label(str = ($index).capitalizeAscii & ":")
             try:
