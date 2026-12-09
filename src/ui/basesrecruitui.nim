@@ -453,6 +453,7 @@ proc setRecruitInfo(data: int; dialog: var GameDialog) {.raises: [], tags: [],
   ## Returns the modified parameter dialog.
   recruitIndex = data
   dialog = recruitDialog
+  currentTab = 0
 
 var xOffset: Natural = 0
 
