@@ -550,10 +550,10 @@ type
     ##
     ## * level      - The level of the attribute
     ## * experience - The amount of experience in the attribute
-    level: range[1..50] = 1
+    level: AttributeRange = 1
     experience: Natural = 0
 
-proc initMobAttributeRecord*(level: range[1..50] = 1;
+proc initMobAttributeRecord*(level: AttributeRange = 1;
     experience: Natural = 0): MobAttributeRecord {.raises: [], tags: [],
     contractual.} =
   ## Create a new data structure for the mob attribute
@@ -565,7 +565,7 @@ proc initMobAttributeRecord*(level: range[1..50] = 1;
   return MobAttributeRecord(level: level, experience: experience)
 
 typeGetterSetter(baseType = MobAttributeRecord, varName = attribute,
-    name = level, typ = range[1..50])
+    name = level, typ = AttributeRange)
 typeGetterSetter(baseType = MobAttributeRecord, varName = attribute,
     name = experience, typ = Natural)
 
