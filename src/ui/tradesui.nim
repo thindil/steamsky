@@ -503,8 +503,9 @@ proc showTrade*(state: var GameState; dialog: var GameDialog) {.raises: [],
     else:
       colorLabel(str = text, color = theme.colors[goldenColor])
   # Show the list of items for trade
-  let tableHeight: float = gameSettings.windowHeight.float - 140 - (
-      if showOptions: 90 else: 0) - gameSettings.messagesPosition.float
+  let tableHeight: float = gameSettings.windowHeight.float - (
+      if showOptions: (buttonHeight * 4) else: (buttonHeight * 2)) -
+      gameSettings.messagesPosition.float - buttonHeight - mapButtonHeight
   const
     headers: array[9, HeaderData[ItemsSortOrders]] = [
       HeaderData[ItemsSortOrders](label: "Name", sortAsc: nameAsc,
@@ -618,4 +619,4 @@ proc showTrade*(state: var GameState; dialog: var GameDialog) {.raises: [],
         break
   showLastMessages(theme = theme, dialog = dialog,
       height = gameSettings.windowHeight.float - tableHeight - (
-      if showOptions: 225 else: 180), state = state)
+      if showOptions: (buttonHeight * 6) + 10 else: (buttonHeight * 4)) - 20, state = state)
