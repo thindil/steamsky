@@ -37,6 +37,7 @@ All notable changes to this project will be documented in this file.
 - Better looking the trading with bases and traders screen
 - Better looking the school screen in bases
 - Better looking the dialog with information about recruits in bases
+- Better looking the dialog for hiring a crew members in bases
 
 ### Fixed
 - Selecting the proper workshop from their list when showing crafting recipes
