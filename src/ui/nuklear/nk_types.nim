@@ -790,18 +790,10 @@ type
     slot*: cint
     x, y, w, h: cfloat
     slots: pointer
-  nk_panel* {.importc: "struct nk_panel", completeStruct.} = object
+  nk_panel* {.importc: "struct nk_panel".} = object
     ## Internal Nuklear type
-    `type`*: PanelType
-    clip*, bounds*: nk_rect
     flags*: nk_flags
-    border*, at_y*, at_x*, max_x*, header_height*, footer_height*: cfloat
-    row*: nk_row_layout
     parent*: PNkPanel
-    has_scrolling*, offset_x*, offset_y*: cuint
-    menu*: nk_menu_state
-    chart*: nk_chart
-    buffer*: PNkCommandBuffer
   PNkPanel* = ptr nk_panel
     ## Pointer to nk_panel structure
   nk_edit_state* {.importc: "struct nk_edit_state".} = object
