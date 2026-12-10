@@ -248,7 +248,7 @@ proc showRecruitInfo*(dialog: var GameDialog) {.raises: [], tags: [
             let attribute: AttributeRecord = attributesList[index]
             dialog = setInfo(text = attribute.description,
                 title = attribute.name)
-          setLayoutRowDynamic(height = 20, cols = 1)
+          setLayoutRowDynamic(height = tabHeight, cols = 1)
           var value: int = attrib.level
           progressBar(value = value, maxValue = 50, modifyable = false)
       # Skills of the selected recruit
@@ -264,7 +264,7 @@ proc showRecruitInfo*(dialog: var GameDialog) {.raises: [], tags: [
                 tooltip = "Show detailed information about the selected skill."):
               let skill: SkillRecord = skillsList[skill.index]
               dialog = setInfo(text = skill.description, title = skill.name)
-            setLayoutRowDynamic(height = 20, cols = 1)
+            setLayoutRowDynamic(height = tabHeight, cols = 1)
             var value: int = skill.level
             progressBar(value = value, maxValue = 100, modifyable = false)
           except:
