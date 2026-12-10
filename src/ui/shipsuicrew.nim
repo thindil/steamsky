@@ -446,11 +446,11 @@ proc showAttributes(member: MemberData; dialog: var GameDialog) {.raises: [],
       let attribute: AttributeRecord = attributesList[index]
       dialog = setInfo(text = attribute.description,
           title = attribute.name)
-    setLayoutRowDynamic(height = 30, cols = 1)
+    setLayoutRowDynamic(height = tabHeight, cols = 1)
     var level: int = (if attrib.level > 2: attrib.level * 2 else: 6)
     progressBar(value = level, maxValue = SkillRange.high,
         modifyable = false, tooltip = "The current level of the attribute.")
-    setLayoutRowDynamic(height = 10, cols = 1)
+    setLayoutRowDynamic(height = (tabHeight / 3), cols = 1)
     var exp: int = ((attrib.experience.float / (attrib.level.float *
         250.0)) * 100.0).int
     progressBar(value = exp, maxValue = 100, modifyable = false,
@@ -677,11 +677,11 @@ proc showMemberInfo*(dialog: var GameDialog) {.raises: [], tags: [
             except:
               dialog = setError(message = "Can't get the skill info")
               return
-          setLayoutRowDynamic(height = 30, cols = 1)
+          setLayoutRowDynamic(height = tabHeight, cols = 1)
           var level: int = skill.level
           progressBar(value = level, maxValue = SkillRange.high,
               modifyable = false, tooltip = "The current level of the skill.")
-          setLayoutRowDynamic(height = 10, cols = 1)
+          setLayoutRowDynamic(height = (tabHeight / 3), cols = 1)
           var exp: int = ((skill.experience.float / (skill.level.float *
               25.0)) * 100.0).int
           progressBar(value = exp, maxValue = 100, modifyable = false,
