@@ -507,8 +507,7 @@ type
 
 proc initInventoryData*(protoIndex: Natural; amount: Positive;
     name: ObjectName = ""; durability: ItemsDurability = 100;
-        price: Natural = 0;
-    quality: ObjectQuality = normal;
+    price: Natural = 0; quality: ObjectQuality = normal;
     craftBonus: CraftBonuses = none;
     craftMalus: CraftMaluses = CraftMaluses.none): InventoryData {.raises: [],
     tags: [], contractual.} =
@@ -925,7 +924,8 @@ proc initFactionData*(name: FactionName = "";
     memberName: FactionMemberName = "";
     pluralMemberName: FactionMemberName = ""; spawnChance: Natural = 0;
     population: AttributesArray = [0, 0]; namesType: NamesTypes = normal;
-    relations: Table[FactionIndex, RelationsData] = initTable[string, RelationsData]();
+    relations: Table[FactionIndex, RelationsData] = initTable[string,
+        RelationsData]();
     description: Description = ""; foodTypes: seq[string] = @[];
     drinksTypes: seq[string] = @[]; healingTools: SettingString = "";
     healingSkill: Natural = 0; flags: seq[string] = @[]; careers: Table[string,
