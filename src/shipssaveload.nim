@@ -537,18 +537,18 @@ proc loadPlayerShip*(saveData: XmlNode) {.raises: [ValueError],
         priorityIndex.inc
       for attribute in crew.findAll(tag = "attribute"):
         let
-          level: int = attribute.attr(name = "level").parseInt
+          level: AttributeRange = attribute.attr(name = "level").parseInt
           experience: Natural = (if attribute.attr(name = "experience").len >
               0: attribute.attr(name = "experience").parseInt else: 0)
         member.attributes.add(y = initMobAttributeRecord(level = level,
             experience = experience))
       for item in crew.findAll(tag = "item"):
         let
-          itemIndex: int = item.attr(name = "index").parseInt
+          itemIndex: Natural = item.attr(name = "index").parseInt
           amount: Natural = item.attr(name = "amount").parseInt
-          itemName: string = item.attr(name = "name")
-          itemDurability: int = item.attr(name = "durability").parseInt
-          price: int = (if item.attr(name = "price").len > 0: item.attr(
+          itemName: ObjectName = item.attr(name = "name")
+          itemDurability: ItemsDurability = item.attr(name = "durability").parseInt
+          price: Natural = (if item.attr(name = "price").len > 0: item.attr(
               name = "price").parseInt else: 0)
           bonus: CraftBonuses = (if item.attr(name = "craftbonus").len ==
               0: CraftBonuses.none else: parseEnum[CraftBonuses](s = item.attr(
@@ -559,7 +559,7 @@ proc loadPlayerShip*(saveData: XmlNode) {.raises: [ValueError],
         member.inventory.add(y = initInventoryData(protoIndex = itemIndex,
             amount = amount, name = itemName, durability = itemDurability,
             price = price, craftBonus = bonus, craftMalus = malus))
-      var equipmentIndex: int = 1
+      var equipmentIndex: Positive = 1
       for item in crew.findAll(tag = "equipment"):
         member.equipment[(equipmentIndex - 1).EquipmentLocations] = item.attr(
             name = "index").parseInt - 1
