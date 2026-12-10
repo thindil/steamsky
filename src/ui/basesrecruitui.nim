@@ -341,7 +341,7 @@ proc showNegotiate*(dialog: var GameDialog) {.raises: [], tags: [
   let
     recruit: RecruitData = skyBases[setui.baseIndex].recruits[recruitIndex]
     windowName: string = "Negotiate with " & recruit.name
-    height: float = (buttonHeight * 6) + (labelHeight * 7) + buttonHeight
+    height: float = (buttonHeight * 11) + 15
   updateDialog(width = width, height = height)
   window(name = windowName, x = dialogX, y = dialogY, w = width, h = height,
       flags = {windowBorder, windowTitle, windowNoScrollbar, windowMovable}):
@@ -353,7 +353,7 @@ proc showNegotiate*(dialog: var GameDialog) {.raises: [], tags: [
       currentDaily = newValue
     setLayoutRowDynamic(height = buttonHeight, cols = 1)
     slider(min = 1, val = currentDaily, max = maxDaily, step = 1)
-    setLayoutRowDynamic(height = buttonHeight, cols = 2, ratio = [0.75.cfloat, 0.25])
+    setLayoutRowDynamic2(height = buttonHeight.int, cols = 2, ratio = [0.75.cfloat, 0.25])
     label(str = "Percent of profit from trades:")
     let newProfit: int = property2(name = "#", min = 0, val = currentProfit,
         max = 10, step = 1, incPerPixel = 1)
@@ -393,7 +393,7 @@ proc showNegotiate*(dialog: var GameDialog) {.raises: [], tags: [
       dialog = setError(message = "Can't get the width of the hire text.")
       return
     var canHire: bool = false
-    setLayoutRowStatic(height = labelHeight, cols = moneyWidth.len,
+    setLayoutRowStatic2(height = buttonHeight.int, cols = moneyWidth.len,
         ratio = moneyWidth)
     if moneyText.len == 1:
       colorLabel(str = moneyText[0], color = theme.colors[redColor])
@@ -403,7 +403,7 @@ proc showNegotiate*(dialog: var GameDialog) {.raises: [], tags: [
       label(str = moneyText[2])
       if moneyAmount >= cost:
         canHire = true
-    setLayoutRowStatic(height = labelHeight, cols = 3, ratio = hireWidth)
+    setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio = hireWidth)
     label(str = hireText[0])
     colorLabel(str = hireText[1], color = theme.colors[goldenColor])
     label(str = hireText[2])
