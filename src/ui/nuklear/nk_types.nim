@@ -785,11 +785,6 @@ type
     last*: nk_vec2
     show_markers: nk_bool
     ## Internal Nuklear type
-  nk_chart* {.importc: "struct nk_chart", completeStruct.} = object
-    ## Internal Nuklear type
-    slot*: cint
-    x, y, w, h: cfloat
-    slots: pointer
   nk_panel* {.importc: "struct nk_panel".} = object
     ## Internal Nuklear type
     flags*: nk_flags
