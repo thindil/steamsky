@@ -169,9 +169,9 @@ proc showMissionInfo*(dialog: var GameDialog) {.raises: [], tags: [
   window(name = windowName, x = dialogX, y = dialogY, w = width, h = height,
       flags = {windowBorder, windowTitle, windowNoScrollbar, windowMovable}):
     var canAccept: bool = true
+    setLayoutRowDynamic(height = buttonHeight, cols = 2)
     case mission.mType
     of deliver:
-      setLayoutRowDynamic(height = buttonHeight, cols = 2)
       label(str = "Item:")
       try:
         colorLabel(str = itemsList[mission.itemIndex].name,
@@ -190,7 +190,6 @@ proc showMissionInfo*(dialog: var GameDialog) {.raises: [], tags: [
       colorLabel(str = skyBases[skyMap[mission.targetX][
           mission.targetY].baseIndex].name, color = theme.colors[goldenColor])
     of destroy:
-      setLayoutRowDynamic(height = buttonHeight, cols = 2)
       label(str = "Target:")
       try:
         colorLabel(str = protoShipsList[mission.shipIndex].name,
@@ -199,7 +198,6 @@ proc showMissionInfo*(dialog: var GameDialog) {.raises: [], tags: [
         dialog = setError(message = "Can't get ship's name.")
         return
     of passenger:
-      setLayoutRowDynamic(height = buttonHeight, cols = 2)
       var cabinTaken: bool = false
       canAccept = false
       for module in playerShip.modules:
@@ -222,7 +220,6 @@ proc showMissionInfo*(dialog: var GameDialog) {.raises: [], tags: [
           color = (if canAccept: theme.colors[
           greenColor] elif cabinTaken: theme.colors[
           goldenColor] else: theme.colors[redColor]))
-      setLayoutRowDynamic(height = buttonHeight, cols = 2)
       label(str = "To base:")
       colorLabel(str = skyBases[skyMap[mission.targetX][
           mission.targetY].baseIndex].name, color = theme.colors[goldenColor])
@@ -239,7 +236,6 @@ proc showMissionInfo*(dialog: var GameDialog) {.raises: [], tags: [
     if travelValues[1] > 0:
       var missionInfo: string = ""
       minutesToDate(minutes = travelValues[1], infoText = missionInfo)
-      setLayoutRowDynamic(height = buttonHeight, cols = 2)
       label(str = "ETA:")
       colorLabel(str = missionInfo.strip, color = theme.colors[goldenColor])
       label(str = "Approx fuel usage:")
