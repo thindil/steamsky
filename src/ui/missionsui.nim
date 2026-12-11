@@ -150,19 +150,17 @@ proc showMissionInfo*(dialog: var GameDialog) {.raises: [], tags: [
   ##
   ## Returns the modified parameter dialog. It is modified if any error
   ## happened.
-  const
-    width: float = 400
-
   let
+    width: float = gameSettings.windowWidth.float * 0.8
     mission: MissionData = skyBases[setui.baseIndex].missions[missionIndex]
     windowName: string = "More info about " & getMissionType(
         mType = mission.mType)
-  var height: float = buttonHeight + 70 + (labelHeight * 2)
+  var height: float = (buttonHeight * 3) + 60
   case mission.mType
   of deliver, passenger:
-    height += labelHeight * 3
+    height += (buttonHeight * 3) + 10
   of destroy:
-    height += labelHeight * 2
+    height += (buttonHeight * 2) + 10
   of patrol, explore:
     discard
   updateDialog(width = width, height = height)
@@ -171,7 +169,7 @@ proc showMissionInfo*(dialog: var GameDialog) {.raises: [], tags: [
     var canAccept: bool = true
     case mission.mType
     of deliver:
-      setLayoutRowDynamic(height = labelHeight, cols = 2)
+      setLayoutRowDynamic(height = buttonHeight, cols = 2)
       label(str = "Item:")
       try:
         colorLabel(str = itemsList[mission.itemIndex].name,
@@ -190,7 +188,7 @@ proc showMissionInfo*(dialog: var GameDialog) {.raises: [], tags: [
       colorLabel(str = skyBases[skyMap[mission.targetX][
           mission.targetY].baseIndex].name, color = theme.colors[goldenColor])
     of destroy:
-      setLayoutRowDynamic(height = labelHeight * 2, cols = 2)
+      setLayoutRowDynamic(height = buttonHeight * 2, cols = 2)
       label(str = "Target:")
       try:
         colorWrapLabel(str = protoShipsList[mission.shipIndex].name,
@@ -199,7 +197,7 @@ proc showMissionInfo*(dialog: var GameDialog) {.raises: [], tags: [
         dialog = setError(message = "Can't get ship's name.")
         return
     of passenger:
-      setLayoutRowDynamic(height = labelHeight * 2, cols = 2)
+      setLayoutRowDynamic(height = buttonHeight * 2, cols = 2)
       var cabinTaken: bool = false
       canAccept = false
       for module in playerShip.modules:
@@ -222,7 +220,7 @@ proc showMissionInfo*(dialog: var GameDialog) {.raises: [], tags: [
           color = (if canAccept: theme.colors[
           greenColor] elif cabinTaken: theme.colors[
           goldenColor] else: theme.colors[redColor]))
-      setLayoutRowDynamic(height = labelHeight, cols = 2)
+      setLayoutRowDynamic(height = buttonHeight, cols = 2)
       label(str = "To base:")
       colorLabel(str = skyBases[skyMap[mission.targetX][
           mission.targetY].baseIndex].name, color = theme.colors[goldenColor])
@@ -239,7 +237,7 @@ proc showMissionInfo*(dialog: var GameDialog) {.raises: [], tags: [
     if travelValues[1] > 0:
       var missionInfo: string = ""
       minutesToDate(minutes = travelValues[1], infoText = missionInfo)
-      setLayoutRowDynamic(height = labelHeight, cols = 2)
+      setLayoutRowDynamic(height = buttonHeight, cols = 2)
       label(str = "ETA:")
       colorLabel(str = missionInfo.strip, color = theme.colors[goldenColor])
       label(str = "Approx fuel usage:")
