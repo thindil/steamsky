@@ -332,7 +332,7 @@ proc setMissionInfo(data: int; dialog: var GameDialog) {.raises: [], tags: [],
   ## Returns the modified parameter dialog.
   missionIndex = data
   dialog = missionDialog
-  setDialog(x = gameSettings.windowWidth.float / 4)
+  setDialog(x = gameSettings.windowWidth.float / 8)
 
 var xOffset: Natural = 0
 
