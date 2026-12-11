@@ -38,6 +38,8 @@ All notable changes to this project will be documented in this file.
 - Better looking the school screen in bases
 - Better looking the dialog with information about recruits in bases
 - Better looking the dialog for hiring a crew members in bases
+- Better looking the list of recipes to buy, wounded crew members and repairs
+  in bases
 
 ### Fixed
 - Selecting the proper workshop from their list when showing crafting recipes
