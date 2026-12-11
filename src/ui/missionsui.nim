@@ -157,10 +157,12 @@ proc showMissionInfo*(dialog: var GameDialog) {.raises: [], tags: [
         mType = mission.mType)
   var height: float = (buttonHeight * 3) + 60
   case mission.mType
-  of deliver, passenger:
+  of deliver:
     height += (buttonHeight * 3) + 10
-  of destroy:
+  of passenger:
     height += (buttonHeight * 2) + 10
+  of destroy:
+    height += buttonHeight + 10
   of patrol, explore:
     discard
   updateDialog(width = width, height = height)
@@ -188,16 +190,16 @@ proc showMissionInfo*(dialog: var GameDialog) {.raises: [], tags: [
       colorLabel(str = skyBases[skyMap[mission.targetX][
           mission.targetY].baseIndex].name, color = theme.colors[goldenColor])
     of destroy:
-      setLayoutRowDynamic(height = buttonHeight * 2, cols = 2)
+      setLayoutRowDynamic(height = buttonHeight, cols = 2)
       label(str = "Target:")
       try:
-        colorWrapLabel(str = protoShipsList[mission.shipIndex].name,
+        colorLabel(str = protoShipsList[mission.shipIndex].name,
             color = theme.colors[goldenColor])
       except:
         dialog = setError(message = "Can't get ship's name.")
         return
     of passenger:
-      setLayoutRowDynamic(height = buttonHeight * 2, cols = 2)
+      setLayoutRowDynamic(height = buttonHeight, cols = 2)
       var cabinTaken: bool = false
       canAccept = false
       for module in playerShip.modules:
@@ -215,7 +217,7 @@ proc showMissionInfo*(dialog: var GameDialog) {.raises: [], tags: [
       if baseIndex == 0:
         canAccept = true
       wrapLabel(str = "Needed quality of cabin:")
-      colorWrapLabel(str = getCabinQuality(quality = mission.data) & (
+      colorLabel(str = getCabinQuality(quality = mission.data) & (
           if canAccept: "" elif cabinTaken: " (taken)" else: " (no cabin)"),
           color = (if canAccept: theme.colors[
           greenColor] elif cabinTaken: theme.colors[
