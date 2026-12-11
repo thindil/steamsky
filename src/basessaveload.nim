@@ -32,8 +32,8 @@ proc saveBases*(saveData: var XmlNode) {.raises: [], tags: [],
   body:
     for skyBase in skyBases:
       let
-        askedForBases: string = (if skyBase.askedForBases: "Y" else: "N")
-        knownBase: string = (if skyBase.known: "Y" else: "N")
+        askedForBases: XmlAttribute = (if skyBase.askedForBases: "Y" else: "N")
+        knownBase: XmlAttribute = (if skyBase.known: "Y" else: "N")
       var baseTree: XmlNode = newXmlTree(tag = "base", children = [],
           attributes = {"name": skyBase.name, "type": $skyBase.baseType,
           "population": $skyBase.population,
@@ -104,7 +104,7 @@ proc saveBases*(saveData: var XmlNode) {.raises: [], tags: [],
         for mission in skyBase.missions:
           var
             missionElement: XmlNode = newElement(tag = "mission")
-            target: string = case mission.mType
+            target: XmlAttribute = case mission.mType
               of deliver:
                 $mission.itemIndex
               of passenger:
@@ -225,14 +225,14 @@ proc loadBases*(saveData: XmlNode) {.raises: [ValueError], tags: [],
         for item in equipment.mitems:
           item = -1
         for equip in baseRecruit.findAll(tag = "equipment"):
-          var eqIndex: int = (equip.attr(name = "slot").parseInt - 1)
+          var eqIndex: Natural = (equip.attr(name = "slot").parseInt - 1)
           equipment[eqIndex.EquipmentLocations] = equip.attr(
               name = "index").parseInt - 1
         recruit.equipment = equipment
-        let payment: string = baseRecruit.attr(name = "payment")
+        let payment: XmlAttribute = baseRecruit.attr(name = "payment")
         if payment.len > 0:
           recruit.payment = payment.parseInt
-        let homeBase: string = baseRecruit.attr(name = "homebase")
+        let homeBase: XmlAttribute = baseRecruit.attr(name = "homebase")
         if homeBase.len > 0:
           recruit.homeBase = homeBase.parseInt
         let faction: string = baseRecruit.attr(name = "faction")
