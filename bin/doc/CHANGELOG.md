@@ -41,6 +41,7 @@ All notable changes to this project will be documented in this file.
 - Better looking the list of recipes to buy, wounded crew members and repairs
   in bases
 - Better looking the dialog with information about an available mission in base
+- Better looking information about a mission on the map
 
 ### Fixed
 - Selecting the proper workshop from their list when showing crafting recipes
