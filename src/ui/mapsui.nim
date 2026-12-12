@@ -207,14 +207,17 @@ proc showMapInfo(theme: ThemeData; mapXInfo: MapXRange; mapYInfo: MapYRange)
           setLayoutRowDynamic(height = labelHeight, cols = 1)
           colorLabel(str = "It is your home base", color = theme.mapColors[mapCyanColor])
     if skyMap[mapXInfo][mapYInfo].missionIndex > -1:
-      setLayoutRowDynamic(height = labelHeight, cols = 1)
       let missionIndex: int = skyMap[mapXInfo][mapYInfo].missionIndex
+      if acceptedMissions[missionIndex].mType == destroy:
+        setLayoutRowDynamic(height = labelHeight * 2, cols = 1)
+      else:
+        setLayoutRowDynamic(height = labelHeight, cols = 1)
       case acceptedMissions[missionIndex].mType
       of deliver:
         label(str = "Deliver " & itemsList[acceptedMissions[
             missionIndex].itemIndex].name)
       of destroy:
-        label(str = "Destroy " & protoShipsList[acceptedMissions[
+        wrapLabel(str = "Destroy " & protoShipsList[acceptedMissions[
             missionIndex].shipIndex].name)
       of patrol:
         label(str = "Patrol area")
@@ -226,10 +229,13 @@ proc showMapInfo(theme: ThemeData; mapXInfo: MapXRange; mapYInfo: MapYRange)
       for mission in skyBases[skyMap[playerShip.skyX][
           playerShip.skyY].baseIndex].missions:
         if mission.targetX == mapXInfo and mission.targetY == mapYInfo:
-          setLayoutRowDynamic(height = labelHeight * 2, cols = 1)
+          if mission.mType == destroy:
+            setLayoutRowDynamic(height = labelHeight * 2, cols = 1)
+          else:
+            setLayoutRowDynamic(height = labelHeight, cols = 1)
           case mission.mType
           of deliver:
-            wrapLabel(str = "Deliver " & itemsList[mission.itemIndex].name)
+            label(str = "Deliver " & itemsList[mission.itemIndex].name)
           of destroy:
             wrapLabel(str = "Destroy " & protoShipsList[mission.shipIndex].name)
           of patrol:
