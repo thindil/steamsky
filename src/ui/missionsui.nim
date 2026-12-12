@@ -273,13 +273,11 @@ proc showAcceptMission*(dialog: var GameDialog) {.raises: [], tags: [
   ##
   ## Returns the modified parameter dialog. It is modified if any error
   ## happened.
-  const
-    width: float = 400
-
   let
     mission: MissionData = skyBases[setui.baseIndex].missions[missionIndex]
     windowName: string = "Accept " & getMissionType(mType = mission.mType)
     height: float = (buttonHeight * 4) + 55
+    width: float = gameSettings.windowWidth.float / 2
   updateDialog(width = width, height = height)
   window(name = windowName, x = dialogX, y = dialogY, w = width, h = height,
       flags = {windowBorder, windowTitle, windowNoScrollbar, windowMovable}):
