@@ -776,15 +776,6 @@ type
     ## Internal Nuklear type
     x*, y*, w*, h*: cfloat
     offset*: nk_scroll
-  nk_chart_slot* {.importc: "struct nk_chart_slot", completeStruct.} = object
-    ## Internal Nuklear type
-    `type`*: ChartType
-    color*, highlight*: nk_color
-    min*, max*, range*: cfloat
-    count*, index*: cint
-    last*: nk_vec2
-    show_markers: nk_bool
-    ## Internal Nuklear type
   nk_panel* {.importc: "struct nk_panel".} = object
     ## Internal Nuklear type
     flags*: nk_flags
