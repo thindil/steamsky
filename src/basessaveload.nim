@@ -195,7 +195,7 @@ proc loadBases*(saveData: XmlNode) {.raises: [ValueError], tags: [],
             name = "month").parseInt, day = askDate.attr(name = "day").parseInt,
             hour = 0, minutes = 0)
       for baseRecruit in base.findAll(tag = "recruit"):
-        var recruit: RecruitData = RecruitData()
+        var recruit: RecruitData = initRecruitData()
         recruit.name = baseRecruit.attr(name = "name")
         recruit.gender = baseRecruit.attr(name = "gender")[0]
         recruit.price = baseRecruit.attr(name = "price").parseInt
