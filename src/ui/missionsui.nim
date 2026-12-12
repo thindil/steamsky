@@ -169,7 +169,7 @@ proc showMissionInfo*(dialog: var GameDialog) {.raises: [], tags: [
   window(name = windowName, x = dialogX, y = dialogY, w = width, h = height,
       flags = {windowBorder, windowTitle, windowNoScrollbar, windowMovable}):
     var canAccept: bool = true
-    setLayoutRowDynamic(height = buttonHeight, cols = 2)
+    setLayoutRowDynamic2(height = buttonHeight.int, cols = 2, ratio = [0.4.cfloat, 0.6])
     case mission.mType
     of deliver:
       label(str = "Item:")
