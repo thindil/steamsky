@@ -145,7 +145,9 @@ type
     lessEffective = "Less effective"
 
   MapXRange* = range[1..1_024] ## The size of the game map in X axis
+  ExtendedMapXRange* = range[0..MapXRange.high] ## The size of the game map in X axis with zero value
   MapYRange* = range[1..1_024] ## The size of the game map in Y axis
+  ExtendedMapYRange* = range[0..MapYRange.high] ## The size of the game map in Y axis with zero value
   ItemsDurability* = range[0..121] ## The range of the items durability
   SkillRange* = range[0..100] ## The range of skills levels
   BasesRange* = range[1..1_024] ## The amount of bases in the game
