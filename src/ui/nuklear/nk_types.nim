@@ -769,13 +769,6 @@ type
       filled*: cfloat
     templates: array[nkMaxLayoutRowTemplateColumns, cfloat]
     `type`*: PanelRowLayoutType
-  nk_scroll* {.importc: "struct nk_scroll", completeStruct.} = object
-    ## Internal Nuklear type
-    x*, y*: cuint
-  nk_menu_state* {.importc: "struct nk_menu_state", completeStruct.} = object
-    ## Internal Nuklear type
-    x*, y*, w*, h*: cfloat
-    offset*: nk_scroll
   nk_panel* {.importc: "struct nk_panel".} = object
     ## Internal Nuklear type
     flags*: nk_flags
