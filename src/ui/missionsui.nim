@@ -260,6 +260,7 @@ proc showMissionInfo*(dialog: var GameDialog) {.raises: [], tags: [
       imageLabelButton(image = images[negotiateIcon], label = "Accept",
           tooltip = "Start negotiating accepting the mission"):
         dialog = acceptMissionDialog
+        setDialog(x = gameSettings.windowWidth.float / 4)
         missionReward = (mission.reward.float * mission.multiplier).Natural
         missionPercent = 100
 
