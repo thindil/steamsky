@@ -828,14 +828,15 @@ proc showInstallInfo(dialog: var GameDialog) {.raises: [], tags: [
       groupHeight -= (labelHeight * 2)
     if compareList.len > 0:
       groupHeight -= (buttonHeight + 5)
-      setLayoutRowDynamic(height = buttonHeight, cols = 2, ratio = [0.4.cfloat,
+      setLayoutRowDynamic2(height = buttonHeight.int, cols = 2, ratio = [0.4.cfloat,
           0.6])
       label(str = "Compare with:")
       compareIndex = comboList(items = compareList, selected = compareIndex,
           itemHeight = labelHeight.int, x = 300, y = 150)
     setLayoutRowDynamic(height = groupHeight, cols = 1)
     group(title = "InfoGroup", flags = {windowNoFlags}):
-      setLayoutRowDynamic(height = labelHeight, cols = 2)
+      setLayoutRowDynamic2(height = labelHeight.int, cols = 2, ratio = [0.4.cfloat,
+          0.6])
       label(str = "Install cost:")
       try:
         countPrice(price = cost, traderIndex = findMember(order = talk))
