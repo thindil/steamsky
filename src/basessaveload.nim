@@ -235,7 +235,7 @@ proc loadBases*(saveData: XmlNode) {.raises: [ValueError], tags: [],
         let homeBase: XmlAttribute = baseRecruit.attr(name = "homebase")
         if homeBase.len > 0:
           recruit.homeBase = homeBase.parseInt
-        let faction: string = baseRecruit.attr(name = "faction")
+        let faction: XmlAttribute = baseRecruit.attr(name = "faction")
         if faction.len > 0:
           recruit.faction = faction
         skyBases[baseIndex].recruits.add(y = recruit)
@@ -243,7 +243,7 @@ proc loadBases*(saveData: XmlNode) {.raises: [ValueError], tags: [],
       if reputation != nil:
         let
           level: ReputationRange = reputation.attr(name = "level").parseInt
-          progress: string = reputation.attr(name = "progress")
+          progress: XmlAttribute = reputation.attr(name = "progress")
           experience: Natural = (if progress.len > 0: progress.parseInt else: 0)
         skyBases[baseIndex].reputation = initReputationData(level = level,
             experience = experience)
@@ -257,14 +257,14 @@ proc loadBases*(saveData: XmlNode) {.raises: [ValueError], tags: [],
         let mType: MissionsTypes = mission.attr(
             name = "type").parseInt.MissionsTypes
         var
-          targetIndex: string = ""
-          target: int = -1
+          targetIndex: XmlAttribute = ""
+          target: ExtendedNatural = -1
         if mType in {deliver, destroy}:
           targetIndex = mission.attr(name = "target")
         else:
           target = mission.attr(name = "target").parseInt
         let
-          time: int = mission.attr(name = "time").parseInt
+          time: Positive = mission.attr(name = "time").parseInt
           targetX: int = mission.attr(name = "targetx").parseInt
           targetY: int = mission.attr(name = "targety").parseInt
           reward: int = mission.attr(name = "reward").parseInt
