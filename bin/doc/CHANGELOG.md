@@ -42,6 +42,7 @@ All notable changes to this project will be documented in this file.
   in bases
 - Better looking the dialog with information about an available mission in base
 - Better looking information about a mission on the map
+- Better looking the dialog for accepting missions in bases
 
 ### Fixed
 - Selecting the proper workshop from their list when showing crafting recipes
