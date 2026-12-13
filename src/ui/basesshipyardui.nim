@@ -1086,14 +1086,14 @@ proc showShipyard*(state: var GameState; dialog: var GameDialog) {.raises: [],
         except:
           dialog = setError(message = "Can't set the tabs buttons.")
   # Show information about money owned by the player
-  setLayoutRowStatic(height = labelHeight, cols = moneyWidth.len, ratio = moneyWidth)
+  setLayoutRowStatic2(height = buttonHeight.int, cols = moneyWidth.len, ratio = moneyWidth)
   for index, text in moneyText:
     if index mod 2 == 0:
       label(str = text)
     else:
       colorLabel(str = text, color = theme.colors[goldenColor])
   # Show information about installed modules
-  setLayoutRowStatic(height = labelHeight, cols = 5, ratio = modulesWidth)
+  setLayoutRowStatic2(height = buttonHeight.int, cols = 5, ratio = modulesWidth)
   label(str = modulesText[0])
   colorLabel(str = modulesText[1], color = if modulesAmount.installed <
       modulesAmount.max: theme.colors[greenColor] else: theme.colors[redColor])
@@ -1102,7 +1102,7 @@ proc showShipyard*(state: var GameState; dialog: var GameDialog) {.raises: [],
   label(str = modulesText[4])
   # Show advanced options if needed
   if showOptions and currentTab == 0:
-    setLayoutRowDynamic(height = buttonHeight, cols = 3, ratio = [0.2.cfloat, 0.3, 0.5])
+    setLayoutRowDynamic2(height = buttonHeight.int, cols = 3, ratio = [0.2.cfloat, 0.3, 0.5])
     label(str = "Show modules:")
     let newType: Natural = comboList(items = typesList, selected = typeIndex,
         itemHeight = labelHeight.int, x = 200, y = 150,
@@ -1113,7 +1113,7 @@ proc showShipyard*(state: var GameState; dialog: var GameDialog) {.raises: [],
     editString(text = nameSearch, maxLen = 64,
         tooltip = "Enter a name of a module which you looking for")
   let tableHeight: float = gameSettings.windowHeight.float - gameSettings.messagesPosition.float -
-      80 - (2 * labelHeight) - tabHeight - (if showOptions: 45 else: 0)
+      60 - (2 * buttonHeight) - tabHeight - (if showOptions: buttonHeight else: 0)
   const ratio: array[5, cfloat] = [300.cfloat, 200, 200, 200, 200]
   table(name = "ShipyardTable", xScroll = xOffset, headers = headers,
       ratio = ratio, tableTooltip = "modules", tableHeight = tableHeight,
