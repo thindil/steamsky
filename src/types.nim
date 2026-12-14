@@ -740,8 +740,8 @@ type
     cargo*: seq[InventoryData] = @[]
     crew*: seq[MemberData] = @[]
     upgradeModule: ExtendedNatural = -1
-    destinationX: range[0..MapXRange.high] = 0
-    destinationY: range[0..MapYRange.high] = 0
+    destinationX: ExtendedMapXRange = 0
+    destinationY: ExtendedMapYRange = 0
     repairModule: ExtendedNatural = -1
     description: Description = ""
     homeBase: Natural = 0
@@ -750,8 +750,8 @@ type
 proc initShipRecord*(name: ShipName = ""; skyX: MapXRange = 1;
     skyY: MapYRange = 1; speed: ShipSpeed = fullSpeed; modules: seq[
     ModuleData] = @[]; cargo: seq[InventoryData] = @[]; crew: seq[
-    MemberData] = @[]; upgradeModule: ExtendedNatural = -1; destinationX: range[
-    0..MapXRange.high] = 0; destinationY: range[0..MapYRange.high] = 0;
+    MemberData] = @[]; upgradeModule: ExtendedNatural = -1;
+    destinationX: ExtendedMapXRange = 0; destinationY: ExtendedMapYRange = 0;
     repairModule: ExtendedNatural = -1; description: Description = "";
     homeBase: Natural = 0): ShipRecord {.raises: [], tags: [], contractual.} =
   ## Create a new data structure for the selected ship
@@ -787,9 +787,9 @@ typeGetterSetter(baseType = ShipRecord, varName = ship, name = speed,
 typeGetterSetter(baseType = ShipRecord, varName = ship, name = upgradeModule,
     typ = ExtendedNatural)
 typeGetterSetter(baseType = ShipRecord, varName = ship, name = destinationX,
-    typ = range[0..MapXRange.high])
+    typ = ExtendedMapXRange)
 typeGetterSetter(baseType = ShipRecord, varName = ship, name = destinationY,
-    typ = range[0..MapYRange.high])
+    typ = ExtendedMapYRange)
 typeGetterSetter(baseType = ShipRecord, varName = ship, name = repairModule,
     typ = ExtendedNatural)
 typeGetterSetter(baseType = ShipRecord, varName = ship, name = description,
@@ -1267,8 +1267,8 @@ type
     ## * shipIndex  - The index of the prototype ship to destroy
     ## * target     - The target for the mission (ship, item)
     time: Positive = 1
-    targetX: range[0..MapXRange.high]
-    targetY: range[0..MapYRange.high]
+    targetX: ExtendedMapXRange
+    targetY: ExtendedMapYRange
     reward: Positive = 1
     startBase: BasesRange = 1
     finished: bool
@@ -1283,8 +1283,8 @@ type
     else:
       target: Natural
 
-proc initMissionData*(mType: MissionsTypes; time: Positive = 1; targetX: range[
-    0..MapXRange.high] = 0; targetY: range[0..MapYRange.high] = 0;
+proc initMissionData*(mType: MissionsTypes; time: Positive = 1;
+    targetX: ExtendedMapXRange = 0; targetY: ExtendedMapYRange = 0;
     reward: Positive = 1; startBase: BasesRange = 1; finished: bool = false;
     multiplier: RewardMultiplier = 1.0; itemIndex: Natural = 0;
     data: Natural = 0; shipIndex: Natural = 0;
@@ -1328,9 +1328,9 @@ typeGetterSetter(baseType = MissionData, varName = mission, name = mType,
 typeGetterSetter(baseType = MissionData, varName = mission, name = time,
     typ = Positive)
 typeGetterSetter(baseType = MissionData, varName = mission, name = targetX,
-    typ = range[0..MapXRange.high])
+    typ = ExtendedMapXRange)
 typeGetterSetter(baseType = MissionData, varName = mission, name = targetY,
-    typ = range[0..MapYRange.high])
+    typ = ExtendedMapYRange)
 typeGetterSetter(baseType = MissionData, varName = mission, name = reward,
     typ = Positive)
 typeGetterSetter(baseType = MissionData, varName = mission, name = startBase,
