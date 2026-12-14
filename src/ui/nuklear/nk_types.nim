@@ -762,13 +762,6 @@ type
     length*: cint
     `string`*: cstring
     header*: nk_command
-  nk_row_layout* {.importc: "struct nk_row_layout", completeStruct.} = object
-    ## Internal Nuklear type
-    index*, columns*, tree_depth*: cint
-    ratio*, item_width*, item_height*, height*, min_height*, item_offset*,
-      filled*: cfloat
-    templates: array[nkMaxLayoutRowTemplateColumns, cfloat]
-    `type`*: PanelRowLayoutType
   nk_panel* {.importc: "struct nk_panel".} = object
     ## Internal Nuklear type
     flags*: nk_flags
