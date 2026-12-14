@@ -750,10 +750,6 @@ proc showInstallInfo(dialog: var GameDialog) {.raises: [], tags: [
   ##
   ## Returns the modified parameter dialog. It is modified if any error
   ## happened.
-  const
-    width: float = 600
-    height: float = 500
-
   let
     module: BaseModuleData = try:
         modulesList[moduleIndex]
@@ -761,6 +757,8 @@ proc showInstallInfo(dialog: var GameDialog) {.raises: [], tags: [
         dialog = setError(message = "Can't get module data.")
         return
     windowName: string = module.name
+    height: float = gameSettings.windowHeight.float - 50
+    width: float = gameSettings.windowWidth.float - 100
   setDialog(x = gameSettings.windowWidth.float / 7, y = gameSettings.windowHeight.float / 9)
   updateDialog(width = width, height = height)
   window(name = windowName, x = dialogX, y = dialogY, w = width, h = height,
