@@ -823,7 +823,7 @@ proc showInstallInfo(dialog: var GameDialog) {.raises: [], tags: [
         dialog = setError(message = "Can't set amount of buttons.")
     var  groupHeight: float = height - buttonHeight - 65
     if btnAmount == 1:
-      groupHeight -= (labelHeight * 2)
+      groupHeight -= labelHeight
     if compareList.len > 0:
       groupHeight -= (buttonHeight + 5)
       setLayoutRowDynamic2(height = buttonHeight.int, cols = 2, ratio = [0.4.cfloat,
