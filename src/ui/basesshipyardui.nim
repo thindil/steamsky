@@ -855,31 +855,31 @@ proc showInstallInfo(dialog: var GameDialog) {.raises: [], tags: [
       setLayoutRowDynamic(height = labelHeight, cols = 1)
       if moneyAmount == 0:
         colorLabel(str = "You don't have any money to buy the module.",
-            color = theme.colors[redColor])
+            color = theme.colors[redColor], align = centered)
       else:
         try:
           if moneyAmount < cost:
             colorLabel(str = "You don't have enough money to buy the module.",
-                color = theme.colors[redColor])
+                color = theme.colors[redColor], align = centered)
           elif hasUnique:
             colorLabel(str = "Only one module of that type can be installed on the ship.",
-                color = theme.colors[redColor])
+                color = theme.colors[redColor], align = centered)
           elif modulesList[moduleIndex].mType notin {ModuleType.gun, harpoonGun, hull}:
             if modulesList[moduleIndex].size > maxSize:
               colorLabel(str = "The selected module is too big for your's ship's hull.",
-                  color = theme.colors[redColor])
+                  color = theme.colors[redColor], align = centered)
             elif allSpace - usedSpace < modulesList[moduleIndex].size and
                 modulesList[moduleIndex].mType != ModuleType.armor:
               colorLabel(str = "You don't have enough space in your ship's hull to install the module.",
-                  color = theme.colors[redColor])
+                  color = theme.colors[redColor], align = centered)
             elif modulesList[moduleIndex].mType == ModuleType.hull and
                 modulesList[moduleIndex].maxValue < usedSpace:
               colorLabel(str = "The selected hull is too small to replace your current hull.",
-                  color = theme.colors[redColor])
+                  color = theme.colors[redColor], align = centered)
             elif modulesList[moduleIndex].mType in {ModuleType.gun,
                 harpoonGun} and freeTurretIndex == -1:
               colorLabel(str = "You don't have a free turret to install the selected gun.",
-                  color = theme.colors[redColor])
+                  color = theme.colors[redColor], align = centered)
         except:
           dialog = setError(message = "Can't set error label.")
     setLayoutRowDynamic(height = buttonHeight, cols = btnAmount)
