@@ -852,22 +852,19 @@ proc showInstallInfo(dialog: var GameDialog) {.raises: [], tags: [
         dialog = setError(message = "Can't show the module's install time.")
       setModuleInfo(dialog = dialog, installing = true)
     if btnAmount == 1:
+      setLayoutRowDynamic(height = labelHeight, cols = 1)
       if moneyAmount == 0:
-        setLayoutRowDynamic(height = labelHeight, cols = 1)
         colorLabel(str = "You don't have any money to buy the module.",
             color = theme.colors[redColor])
       else:
         try:
           if moneyAmount < cost:
-            setLayoutRowDynamic(height = labelHeight * 2, cols = 1)
             colorLabel(str = "You don't have enough money to buy the module.",
                 color = theme.colors[redColor])
           elif hasUnique:
-            setLayoutRowDynamic(height = labelHeight * 2, cols = 1)
             colorWrapLabel(str = "Only one module of that type can be installed on the ship.",
                 color = theme.colors[redColor])
           elif modulesList[moduleIndex].mType notin {ModuleType.gun, harpoonGun, hull}:
-            setLayoutRowDynamic(height = labelHeight * 2, cols = 1)
             if modulesList[moduleIndex].size > maxSize:
               colorWrapLabel(str = "The selected module is too big for your's ship's hull.",
                   color = theme.colors[redColor])
