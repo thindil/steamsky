@@ -759,7 +759,7 @@ proc showInstallInfo(dialog: var GameDialog) {.raises: [], tags: [
     windowName: string = module.name
     height: float = gameSettings.windowHeight.float - 50
     width: float = gameSettings.windowWidth.float - 100
-  setDialog(x = gameSettings.windowWidth.float / 7, y = gameSettings.windowHeight.float / 9)
+  setDialog(x = 50, y = 25)
   updateDialog(width = width, height = height)
   window(name = windowName, x = dialogX, y = dialogY, w = width, h = height,
       flags = {windowBorder, windowTitle, windowMovable, windowNoScrollbar}):
