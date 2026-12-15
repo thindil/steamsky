@@ -959,7 +959,7 @@ proc showRemoveInfo(dialog: var GameDialog) {.raises: [], tags: [
   let
     windowName: string = playerShip.modules[moduleIndex].name
     width: float = gameSettings.windowWidth.float - 200
-  setDialog(x = gameSettings.windowWidth.float / 5, y = gameSettings.windowHeight.float / 9)
+  setDialog(x = 100, y = gameSettings.windowHeight.float / 9)
   updateDialog(width = width, height = dialogHeight)
   window(name = windowName, x = dialogX, y = dialogY, w = width, h = dialogHeight,
       flags = {windowBorder, windowTitle, windowMovable, windowNoScrollbar}):
