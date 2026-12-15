@@ -265,9 +265,9 @@ proc loadBases*(saveData: XmlNode) {.raises: [ValueError], tags: [],
           target = mission.attr(name = "target").parseInt
         let
           time: Positive = mission.attr(name = "time").parseInt
-          targetX: int = mission.attr(name = "targetx").parseInt
-          targetY: int = mission.attr(name = "targety").parseInt
-          reward: int = mission.attr(name = "reward").parseInt
+          targetX: ExtendedMapXRange = mission.attr(name = "targetx").parseInt
+          targetY: ExtendedMapYRange = mission.attr(name = "targety").parseInt
+          reward: Positive = mission.attr(name = "reward").parseInt
         case mType
         of deliver:
           skyBases[baseIndex].missions.add(y = initMissionData(mType = deliver,
