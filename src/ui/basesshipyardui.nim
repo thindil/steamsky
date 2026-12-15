@@ -956,8 +956,9 @@ proc showRemoveInfo(dialog: var GameDialog) {.raises: [], tags: [
   ##
   ## Returns the modified parameter dialog. It is modified if any error
   ## happened.
-  const width: float = 600
-  let windowName: string = playerShip.modules[moduleIndex].name
+  let
+    windowName: string = playerShip.modules[moduleIndex].name
+    width: float = gameSettings.windowWidth.float - 200
   setDialog(x = gameSettings.windowWidth.float / 5, y = gameSettings.windowHeight.float / 9)
   updateDialog(width = width, height = dialogHeight)
   window(name = windowName, x = dialogX, y = dialogY, w = width, h = dialogHeight,
