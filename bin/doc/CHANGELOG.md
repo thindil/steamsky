@@ -44,7 +44,8 @@ All notable changes to this project will be documented in this file.
 - Better looking information about a mission on the map
 - Better looking the dialog for accepting missions in bases
 - Better looking the list of modules to install in shipyards
-- Better looking the dialog with information about a module to install
+- Better looking the dialogs with information about a module to install or
+  remove
 
 ### Fixed
 - Selecting the proper workshop from their list when showing crafting recipes
