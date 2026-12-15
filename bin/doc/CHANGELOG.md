@@ -71,7 +71,7 @@ All notable changes to this project will be documented in this file.
 - Setting special features for crafting
 - The look of the map's menu dialog
 - Size of last messages window in the known bases, events, stories, accepted
-  missions lists and trade screens
+  missions lists, trade and map screens
 - Showing the known bases based on their type
 
 ## [12.9] - 2026-11-01
