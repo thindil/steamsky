@@ -751,17 +751,6 @@ type
     w*, h*: cushort
     x*, y*: cshort
     color*: nk_color
-  nk_command_text* {.importc: "struct nk_command_text",
-      completeStruct.} = object
-    ## Internal Nuklear type
-    x*, y*: cshort
-    w*, h*: cushort
-    background*, foreground*: nk_color
-    font*: PNkUserFont
-    height*: cfloat
-    length*: cint
-    `string`*: cstring
-    header*: nk_command
   nk_panel* {.importc: "struct nk_panel".} = object
     ## Internal Nuklear type
     flags*: nk_flags
