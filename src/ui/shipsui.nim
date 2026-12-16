@@ -391,4 +391,4 @@ proc showShipInfo*(state: var GameState; dialog: var GameDialog) {.raises: [],
   else:
     dialog = setError(message = "Wrong number of tab")
   showLastMessages(theme = theme, dialog = dialog,
-      height = gameSettings.windowHeight.float - height - 110, state = state)
+      height = gameSettings.windowHeight.float - height - 105, state = state)
