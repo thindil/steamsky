@@ -180,7 +180,8 @@ proc showGeneralInfo(dialog: var GameDialog; state: var GameState) {.raises: [],
     dialog = renameDialog
     setDialog(x = gameSettings.windowWidth.float / 4)
   if playerShip.upgradeModule > -1:
-    setLayoutRowStatic2(height = buttonHeight.int, cols = 2, ratio = [col1.cfloat, col2])
+    setLayoutRowStatic2(height = buttonHeight.int, cols = 2, ratio = [
+        col1.cfloat, col2])
     label(str = "Upgrade:")
     var
       upgradeInfo: string = playerShip.modules[
@@ -255,8 +256,8 @@ proc showGeneralInfo(dialog: var GameDialog; state: var GameState) {.raises: [],
       cancelUpgrade(dialog = dialog)
     restoreButtonStyle()
   if playerShip.repairModule > -1:
-    setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio = [col1.cfloat,
-        col2, 115])
+    setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio = [
+        col1.cfloat, col2, 115])
     label(str = "Repair first:", tooltip = "If damaged, the module will be repaired as the first")
     colorLabel(str = playerShip.modules[playerShip.repairModule].name,
         color = theme.colors[goldenColor],
@@ -268,8 +269,8 @@ proc showGeneralInfo(dialog: var GameDialog; state: var GameState) {.raises: [],
       setRepair()
     restoreButtonStyle()
   if playerShip.destinationX > 0 and playerShip.destinationY > 0:
-    setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio = [col1.cfloat,
-        col2, 115])
+    setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio = [
+        col1.cfloat, col2, 115])
     label(str = "Destination:", tooltip = "The current travel destination of your ship")
     if skyMap[playerShip.destinationX][playerShip.destinationY].baseIndex > 0:
       colorLabel(str = skyBases[skyMap[playerShip.destinationX][
