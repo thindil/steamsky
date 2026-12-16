@@ -750,7 +750,7 @@ proc showCrewInfo*(dialog: var GameDialog; height: float) {.raises: [], tags: [
   ## Returns the modified parameter dialog. It is modified if any error
   ## happened.
   # Show options related to managing the crew
-  var tableHeight = height - 18
+  var tableHeight = height - 9
   if showOptions:
     var
       cols: Positive = 2
