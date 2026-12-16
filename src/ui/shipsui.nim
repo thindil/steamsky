@@ -369,7 +369,7 @@ proc showShipInfo*(state: var GameState; dialog: var GameDialog) {.raises: [],
                 hasOptions = true
         except:
           dialog = setError(message = "Can't set the tabs buttons.")
-  var height: float = (gameSettings.windowHeight.float - 35 -
+  var height: float = (gameSettings.windowHeight.float - buttonHeight -
       gameSettings.messagesPosition.float - tabHeight)
   case shipInfoTab
   # General info about the player's ship
