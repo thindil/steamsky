@@ -22,8 +22,10 @@ import std/tables
 import contracts, nimalyzer
 import config, crewinventory, game, items, messages, shipscargo, shipscrew, types
 
+{.push ruleOff: "objects".}
 type ShipUpgradeError* = object of CatchableError
   ## Raised when there is some problems with starting the ship upgrade
+{.pop ruleOn: "objects".}
 
 proc upgradeShip*(minutes: Positive) {.raises: [KeyError,
     Exception], tags: [RootEffect], contractual.} =
@@ -236,6 +238,7 @@ proc upgradeShip*(minutes: Positive) {.raises: [KeyError,
             upgradedModule.damage2 = upgradedModule.damage2 + 1
           upgradeValue = upgradedModule.damage2
         of ModuleType2.harpoonGun:
+          {.ruleOff: "assignments".}
           if (modulesList[upgradedModule.protoIndex].maxValue / 20).int > 0:
             upgradedModule.duration = upgradedModule.duration + (modulesList[
                 upgradedModule.protoIndex].maxValue / 20).int
