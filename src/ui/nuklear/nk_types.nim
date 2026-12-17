@@ -738,12 +738,6 @@ type
     line_thickness*: cshort
     a*, b*, c*: nk_vec2i
     color*: nk_color
-  nk_command_triangle_filled* {.importc: "struct nk_command_triangle_filled",
-      completeStruct.} = object
-    ## Internal Nuklear type
-    header*: nk_command
-    a*, b*, c*: nk_vec2i
-    color*: nk_color
   nk_panel* {.importc: "struct nk_panel".} = object
     ## Internal Nuklear type
     flags*: nk_flags
