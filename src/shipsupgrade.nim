@@ -33,7 +33,7 @@ proc upgradeShip*(minutes: Positive) {.raises: [KeyError,
   ##
   ## * minutes - the amount of in-game minutes which passed
 
-  var upgradeMaterial, upgradeTools, workerIndex: int = -1
+  var upgradeMaterial, upgradeTools, workerIndex: ExtendedNatural = -1
   {.ruleOff: "varDeclared".}
   var upgradedModule: ModuleData
   {.ruleOn: "varDeclared".}
@@ -72,7 +72,7 @@ proc upgradeShip*(minutes: Positive) {.raises: [KeyError,
     return
   upgradedModule = playerShip.modules[playerShip.upgradeModule]
   var
-    currentMinutes: int = minutes
+    currentMinutes: Natural = minutes
     orderTime: int = playerShip.crew[workerIndex].orderTime
   if upgradedModule.durability == 0:
     addMessage(message = playerShip.crew[workerIndex].name &
