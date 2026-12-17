@@ -745,4 +745,4 @@ proc showCrafting*(state: var GameState; dialog: var GameDialog) {.raises: [],
           if isLastRow():
             break
   showLastMessages(theme = theme, dialog = dialog, height = gameSettings.windowHeight.float -
-      tableHeight - 110, state = state)
+      tableHeight - 105, state = state)
