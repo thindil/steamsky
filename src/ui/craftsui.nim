@@ -658,7 +658,8 @@ proc showCrafting*(state: var GameState; dialog: var GameDialog) {.raises: [],
     workshopType = comboList(items = workshopsList, selected = workshopType,
         itemHeight = labelHeight.int, x = comboWidth, y = 150,
         tooltip = "Show only recipes craftable in the selected workshop.")
-  let tableHeight: float = gameSettings.windowHeight.float - 50 - (if showOptions: 135 else: 0) -
+  let tableHeight: float = gameSettings.windowHeight.float - buttonHeight -
+      tabHeight - (if showOptions: (buttonHeight * 3) + 12 else: 0) -
       gameSettings.messagesPosition.float
   setLayoutRowDynamic(height = tableHeight, cols = 1)
   group(title = "CraftingGroup", flags = {windowNoScrollbar}):
