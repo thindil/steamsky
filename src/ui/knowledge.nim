@@ -62,7 +62,7 @@ proc showKnowledge*(state: var GameState; dialog: var GameDialog) {.raises: [],
               knowledgeTab = index.cint
         except:
           dialog = setError(message = "Can't set the tabs buttons.")
-  let height: float = (gameSettings.windowHeight.float - 35 -
+  let height: float = (gameSettings.windowHeight.float - buttonHeight -
       gameSettings.messagesPosition.float -
       tabHeight)
   case knowledgeTab
