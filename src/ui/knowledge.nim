@@ -85,4 +85,4 @@ proc showKnowledge*(state: var GameState; dialog: var GameDialog) {.raises: [],
   else:
     discard
   showLastMessages(theme = theme, dialog = dialog,
-      height = gameSettings.windowHeight.float - height - 115, state = state)
+      height = gameSettings.windowHeight.float - height - 105, state = state)
