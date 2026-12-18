@@ -731,13 +731,6 @@ type
     rounding*, w*, h*: cushort
     x*, y*: cshort
     color*: nk_color
-  nk_command_triangle* {.importc: "struct nk_command_triangle",
-      completeStruct.} = object
-    ## Internal Nuklear type
-    header*: nk_command
-    line_thickness*: cshort
-    a*, b*, c*: nk_vec2i
-    color*: nk_color
   nk_panel* {.importc: "struct nk_panel".} = object
     ## Internal Nuklear type
     flags*: nk_flags
