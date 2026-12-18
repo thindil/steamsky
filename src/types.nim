@@ -157,7 +157,7 @@ type
   ExtendedNatural* = range[-1..Natural.high] ## Extended Natural range, with -1
   ExtendedNegative* = range[int.low..0] ## Extended negative numbers range, with 0
   AttributeRange* = range[1..50] ## The range of attributes levels
-  OrderTime* = range[-1000..1000] ## The range of the crew member's order's time
+  OrderTime* = range[-1_000..1_000] ## The range of the crew member's order's time
 
   AttributesArray* = array[1..2, Natural] ## 1 - Attribute level, 2 - Attribute experience
   EquipmentArray* = array[EquipmentLocations, ExtendedNatural] ## The equipment of mobs
@@ -633,7 +633,7 @@ type
     thirst: SkillRange = 0
     order: CrewOrders = rest
     previousOrder: CrewOrders = rest
-    orderTime: range[-1_000..1_000] = 15
+    orderTime: OrderTime
     orders*: array[1..12, Natural]
     inventory*: seq[InventoryData] = @[]
     equipment*: EquipmentArray
@@ -649,7 +649,7 @@ proc initMemberData*(attributes: seq[MobAttributeRecord] = @[]; skills: seq[
     SkillInfo] = @[]; name: MobName = ""; gender: char = 'M';
     health: SkillRange = 100; tired: range[0..150] = 0; hunger: SkillRange = 0;
     thirst: SkillRange = 0; order: CrewOrders = rest;
-    previousOrder: CrewOrders = rest; orderTime: range[-1_000..1000] = 15;
+    previousOrder: CrewOrders = rest; orderTime: OrderTime = 15;
         orders: array[1..12,
     Natural] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; inventory: seq[
     InventoryData] = @[]; equipment: EquipmentArray = [-1, -1, -1, -1, -1, -1,
@@ -705,7 +705,7 @@ typeGetterSetter(baseType = MemberData, varName = member, name = order,
 typeGetterSetter(baseType = MemberData, varName = member, name = previousOrder,
     typ = CrewOrders)
 typeGetterSetter(baseType = MemberData, varName = member, name = orderTime,
-    typ = range[-1_000..1_000])
+    typ = OrderTime)
 typeGetterSetter(baseType = MemberData, varName = member, name = contractLength,
     typ = range[-1_000..100_000])
 typeGetterSetter(baseType = MemberData, varName = member, name = loyalty,
