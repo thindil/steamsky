@@ -169,7 +169,7 @@ proc showGeneralInfo(dialog: var GameDialog; state: var GameState) {.raises: [],
   let
     groupWidth: float = (gameSettings.windowWidth.float - buttonHeight)
     col1: float = groupWidth * 0.3
-    col2: float = groupWidth - col1 - 110
+    col2: float = groupWidth - col1 - 115
   setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio = [col1.cfloat,
       col2, 115])
   label(str = "Name:", tooltip = "The name of your ship")
