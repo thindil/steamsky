@@ -40,7 +40,7 @@ proc showSchool*(state: var GameState; dialog: var GameDialog) {.raises: [],
   if showHeader(dialog = dialog, close = CloseDestination.map, state = state):
     return
   let tableHeight: float = gameSettings.windowHeight.float -
-      gameSettings.messagesPosition.float - 20
+      gameSettings.messagesPosition.float - buttonHeight
   setLayoutRowDynamic(height = tableHeight, cols = 1)
   group(title = "SchoolGroup", flags = {windowNoFlags}):
     if dialog != none:
