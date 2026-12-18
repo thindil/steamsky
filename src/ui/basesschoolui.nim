@@ -111,4 +111,4 @@ proc showSchool*(state: var GameState; dialog: var GameDialog) {.raises: [],
     if newCost != minCost:
       minCost = newCost
   showLastMessages(theme = theme, dialog = dialog,
-      height = gameSettings.windowHeight.float - tableHeight - 80, state = state)
+      height = gameSettings.windowHeight.float - tableHeight - 75, state = state)
