@@ -338,7 +338,7 @@ proc showRecipes*(state: var GameState; dialog: var GameDialog) {.raises: [],
     else:
       colorLabel(str = text, color = theme.colors[goldenColor])
   let tableHeight: float = gameSettings.windowHeight.float - gameSettings.messagesPosition.float -
-      20 - labelHeight - (if showOptions: buttonHeight else: 0)
+      (buttonHeight * 2) - (if showOptions: (buttonHeight + 5) else: 0) - 10
   const headers: array[2, HeaderData[BaseSortOrders]] = [
       HeaderData[BaseSortOrders](label: "Action", sortAsc: nameAsc,
           sortDesc: nameDesc),
