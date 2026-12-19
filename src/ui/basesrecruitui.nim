@@ -517,4 +517,4 @@ proc showRecruits*(state: var GameState; dialog: var GameDialog) {.raises: [],
         break
   # Show the last in-game messages
   showLastMessages(theme = theme, dialog = dialog,
-      height = gameSettings.windowHeight.float - tableHeight - 95, state = state)
+      height = gameSettings.windowHeight.float - tableHeight - 85, state = state)
