@@ -71,7 +71,8 @@ All notable changes to this project will be documented in this file.
 - Setting special features for crafting
 - The look of the map's menu dialog
 - Size of last messages window in the known bases, events, stories, accepted
-  missions lists, trade, map, crafting, school and recruits screens
+  missions lists, trade, map, crafting, school, recruits and buying crafting
+  recipes screens
 - Size of last messages window in the general, crew and modules info sections
   of the player's ship's info screen
 - Showing the known bases based on their type
