@@ -470,7 +470,7 @@ proc showRecruits*(state: var GameState; dialog: var GameDialog) {.raises: [],
     return
   # Show the list of recruits to hire
   let tableHeight: float = gameSettings.windowHeight.float -
-      gameSettings.messagesPosition.float - 20
+      gameSettings.messagesPosition.float - buttonHeight
   const
     headers: array[6, HeaderData[RecruitsSortOrders]] = [
       HeaderData[RecruitsSortOrders](label: "Name", sortAsc: nameAsc,
