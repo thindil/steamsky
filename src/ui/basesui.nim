@@ -367,6 +367,6 @@ proc showRecipes*(state: var GameState; dialog: var GameDialog) {.raises: [],
       if isLastRow():
         break
   showLastMessages(theme = theme, dialog = dialog, height = gameSettings.windowHeight.float -
-      tableHeight - 80, state = state)
+      tableHeight - 122, state = state)
   if dialog == baseActionDialog:
     showRecipeMenu(dialog = dialog, state = state)
