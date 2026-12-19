@@ -73,7 +73,7 @@ proc upgradeShip*(minutes: Positive) {.raises: [KeyError,
   upgradedModule = playerShip.modules[playerShip.upgradeModule]
   var
     currentMinutes: Natural = minutes
-    orderTime: int = playerShip.crew[workerIndex].orderTime
+    orderTime: OrderTime = playerShip.crew[workerIndex].orderTime
   if upgradedModule.durability == 0:
     addMessage(message = playerShip.crew[workerIndex].name &
         " stops upgrading " & upgradedModule.name & " because it's destroyed.",
@@ -91,7 +91,7 @@ proc upgradeShip*(minutes: Positive) {.raises: [KeyError,
   playerShip.crew[workerIndex].orderTime = orderTime
   if times == 0:
     return
-  var upgradePoints: int = ((getSkillLevel(member = playerShip.crew[
+  var upgradePoints: Natural = ((getSkillLevel(member = playerShip.crew[
       workerIndex], skillIndex = modulesList[
           upgradedModule.protoIndex].repairSkill) /
       10).int * times) + times
@@ -166,18 +166,18 @@ proc upgradeShip*(minutes: Positive) {.raises: [KeyError,
         upgradedModule.protoIndex].repairSkill), memberIndex = workerIndex,
         ship = playerShip)
     findMatsAndTools()
-    var upgradeProgress: int = upgradedModule.upgradeProgress - resultAmount
+    var upgradeProgress: Natural = upgradedModule.upgradeProgress - resultAmount
     upgradePoints -= resultAmount
     let material: InventoryData = playerShip.cargo[upgradeMaterial]
     updateCargo(ship = playerShip, protoIndex = material.protoIndex, amount = -(
         materialCost), quality = material.quality,
         craftBonus = material.craftBonus, craftMalus = material.craftMalus)
     if upgradeProgress == 0:
-      var weightGain: int = (modulesList[upgradedModule.protoIndex].weight /
+      var weightGain: Natural = (modulesList[upgradedModule.protoIndex].weight /
           modulesList[upgradedModule.protoIndex].durability).int
       if weightGain < 1:
         weightGain = 1
-      var upgradeValue, localMaxValue: int = 0
+      var upgradeValue, localMaxValue: Natural = 0
       case upgradedModule.upgradeAction
       of durability:
         {.ruleOff: "assignments".}
@@ -289,7 +289,7 @@ proc startUpgrading*(moduleIndex: Natural, upgradeType: Positive) {.raises: [
       message = "You can't upgrade " & playerShip.modules[moduleIndex].name & " because it's destroyed.")
   var
     upgradeAction: ShipUpgrade = none
-    upgradeProgress: int = 0
+    upgradeProgress: Natural = 0
   case upgradeType
   of 1:
     let maxValue: Natural = (modulesList[playerShip.modules[
@@ -379,7 +379,7 @@ proc startUpgrading*(moduleIndex: Natural, upgradeType: Positive) {.raises: [
     upgradeAction = playerShip.modules[moduleIndex].upgradeAction
   else:
     return
-  let materialIndex: int = findItem(inventory = playerShip.cargo,
+  let materialIndex: ExtendedNatural = findItem(inventory = playerShip.cargo,
       itemType = modulesList[playerShip.modules[
       moduleIndex].protoIndex].repairMaterial, itemQuality = any,
       craftBonus = any, craftMalus = any)
