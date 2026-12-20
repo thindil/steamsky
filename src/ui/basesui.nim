@@ -268,7 +268,7 @@ proc showRepairs*(state: var GameState; dialog: var GameDialog) {.raises: [],
     else:
       colorLabel(str = text, color = theme.colors[goldenColor])
   let tableHeight: float = gameSettings.windowHeight.float - gameSettings.messagesPosition.float -
-      20 - labelHeight
+      (buttonHeight * 2) - 10
   table(name = "RepairsTable", xScroll = xOffset, headers = headers,
       ratio = ratio, tableTooltip = "actions", tableHeight = tableHeight,
       headerCode = sortItems):
