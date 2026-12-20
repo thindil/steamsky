@@ -153,7 +153,7 @@ proc updateInventory*(memberIndex: Natural; amount: int;
   require:
     memberIndex in playerShip.crew.low..playerShip.crew.high
   body:
-    var itemIndex: int = -1
+    var itemIndex: ExtendedNatural = -1
     if inventoryIndex == -1:
       if durability > 0:
         itemIndex = findItem(inventory = ship.crew[memberIndex].inventory,
