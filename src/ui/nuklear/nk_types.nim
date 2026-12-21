@@ -709,14 +709,6 @@ type
     userdata*: nk_handle
   PNkCommandBuffer* = ptr nk_command_buffer
     ## Pointer to nk_command_buffer type
-  nk_command_image* {.importc: "struct nk_command_image",
-      completeStruct.} = object
-    ## Internal Nuklear type
-    header*: nk_command
-    x*, y*: cshort
-    w*, h*: cushort
-    img*: nk_image
-    col*: nk_color
   nk_panel* {.importc: "struct nk_panel".} = object
     ## Internal Nuklear type
     flags*: nk_flags
