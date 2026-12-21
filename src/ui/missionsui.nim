@@ -368,7 +368,7 @@ proc showMissions*(state: var GameState; dialog: var GameDialog) {.raises: [],
           sortDesc: rewardDesc)]
     ratio: array[6, cfloat] = [300.cfloat, 200, 200, 300, 200, 200]
   let tableHeight: float = gameSettings.windowHeight.float -
-      gameSettings.messagesPosition.float - (buttonHeight * 2)
+      gameSettings.messagesPosition.float - (buttonHeight * 2) - 10
   table(name = "MissionsTable", xScroll = xOffset, headers = headers,
       ratio = ratio, tableTooltip = "missions", tableHeight = tableHeight,
       headerCode = sortMissions):
