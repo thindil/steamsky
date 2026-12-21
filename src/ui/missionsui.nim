@@ -456,4 +456,4 @@ proc showMissions*(state: var GameState; dialog: var GameDialog) {.raises: [],
         break
   # Show the last in-game messages
   showLastMessages(theme = theme, dialog = dialog, height = gameSettings.windowHeight.float -
-      tableHeight - 120, state = state)
+      tableHeight - 122, state = state)
