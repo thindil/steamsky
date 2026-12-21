@@ -348,7 +348,7 @@ proc showMissions*(state: var GameState; dialog: var GameDialog) {.raises: [],
   if showHeader(dialog = dialog, close = CloseDestination.map, state = state):
     return
   # Show information about amount of missions which the player can take
-  setLayoutRowStatic(height = labelHeight, cols = 3, ratio = missionsWidth)
+  setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio = missionsWidth)
   label(str = missionsText[0])
   colorLabel(str = missionsText[1], color = theme.colors[goldenColor])
   label(str = missionsText[2])
