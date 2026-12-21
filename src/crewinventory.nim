@@ -212,9 +212,10 @@ proc damageItem*(inventory: var seq[InventoryData]; itemIndex: Natural;
   ## * ship        - the ship in which the item will be check
   ##
   ## Returns the updated parameters inventory and ship
-  var
-    item: InventoryData = inventory[itemIndex]
-    damageChance: int = itemsList[item.protoIndex].value[1]
+  var item: InventoryData = inventory[itemIndex]
+  {.ruleOff: "varDeclared".}
+  var damageChance: int = itemsList[item.protoIndex].value[1]
+  {.ruleOn: "varDeclared".}
   if item.craftBonus == lessBreakable:
     damageChance -= (damageChance.float * 0.2).ceil.int
   elif item.craftMalus == moreBreakable:
