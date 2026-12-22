@@ -259,7 +259,7 @@ proc damageItem*(inventory: var seq[InventoryData]; itemIndex: Natural;
           craftBonus = item.craftBonus, craftMalus = item.craftMalus)
     return
   inventory[itemIndex] = item
-  var i: int = 0
+  var i: ExtendedNatural = 0
   while i <= inventory.high:
     for j in inventory.low..inventory.high:
       if inventory[i].protoIndex == inventory[j].protoIndex and inventory[
