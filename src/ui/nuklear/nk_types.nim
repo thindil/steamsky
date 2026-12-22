@@ -441,7 +441,7 @@ type
     ## Internal Nuklear type
     `type`*: StyleItemType
     data*: pointer
-  nk_draw_f* = proc(b: ptr nk_command_buffer; userData: nk_handle) {.cdecl.}
+  nk_draw_f* = proc(b: PNkCommandBuffer; userData: nk_handle) {.cdecl.}
     ## Internal Nuklear type
   PNkDrawF* = ptr nk_draw_f
     ## Pointer to nk_draw_f procedure
@@ -699,14 +699,8 @@ type
     header*: nk_command
     x*, y*: cshort
     w*, h*: cushort
-  nk_command_buffer* {.importc: "struct nk_command_buffer",
-      completeStruct.} = object
+  nk_command_buffer* {.importc: "struct nk_command_buffer".} = object
     ## Internal Nuklear type
-    begin*, `end`*, last*: nk_size
-    clip*: nk_rect
-    base*: PNkBuffer
-    use_clipping*: cint
-    userdata*: nk_handle
   PNkCommandBuffer* = ptr nk_command_buffer
     ## Pointer to nk_command_buffer type
   nk_panel* {.importc: "struct nk_panel".} = object
