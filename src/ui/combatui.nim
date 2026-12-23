@@ -574,7 +574,8 @@ proc showBoarding*(state: var GameState; dialog: var GameDialog) {.raises: [],
   if showHeader(dialog = dialog, close = (if endCombat: CloseDestination.map else:
     CloseDestination.combat), state = state):
     return
-  let height: float = (gameSettings.windowHeight.float - 35 - gameSettings.messagesPosition.float)
+  let height: float = gameSettings.windowHeight.float - buttonHeight -
+      gameSettings.messagesPosition.float
   setLayoutRowDynamic(height = height, cols = (if expandedSection == 0: 2 else: 1))
   var ordersList: seq[string] = @[]
   for member in game.enemy.ship.crew:
