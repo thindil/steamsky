@@ -586,7 +586,7 @@ proc showBoarding*(state: var GameState; dialog: var GameDialog) {.raises: [],
     group(title = "Your crew:", flags = {windowBorder, windowTitle}):
       if dialog != none:
         windowDisable()
-      setLayoutRowDynamic(height = labelHeight, cols = 3)
+      setLayoutRowDynamic(height = buttonHeight, cols = 3)
       label(str = "Member", alignment = centered)
       label(str = "Health", alignment = centered)
       label(str = "Order", alignment = centered)
@@ -617,7 +617,7 @@ proc showBoarding*(state: var GameState; dialog: var GameDialog) {.raises: [],
     group(title = "Enemy's crew:", flags = {windowBorder, windowTitle}):
       if dialog != none:
         windowDisable()
-      setLayoutRowDynamic(height = labelHeight, cols = 3)
+      setLayoutRowDynamic(height = buttonHeight, cols = 3)
       label(str = "Member", alignment = centered)
       label(str = "Health", alignment = centered)
       label(str = "Order", alignment = centered)
