@@ -75,7 +75,7 @@ All notable changes to this project will be documented in this file.
 - Size of last messages window in the known bases, events, stories, accepted
   missions lists, trade, map, crafting, school, recruits, buying crafting
   recipes, repair the player's ship in bases, heal wounded crew members in
-  bases, available missions list in bases and ships' combat screens
+  bases, available missions list in bases and combat screens
 - Size of last messages window in the general, crew and modules info sections
   of the player's ship's info screen
 - Showing the known bases based on their type
