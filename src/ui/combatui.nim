@@ -645,6 +645,6 @@ proc showBoarding*(state: var GameState; dialog: var GameDialog) {.raises: [],
       if playerShip.crew[0].order != boarding:
         state = combat
         updateParties()
-  let heightDiff: float = (if endCombat: 70 else: 105)
+  let heightDiff: float = buttonHeight * (if endCombat: 2 else: 3)
   showLastMessages(theme = theme, dialog = dialog, inCombat = true,
-      height = gameSettings.windowHeight.float - heightDiff - height, state = state)
+      height = gameSettings.windowHeight.float - heightDiff - height - 8, state = state)
