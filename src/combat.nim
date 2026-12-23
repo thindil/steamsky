@@ -1031,8 +1031,7 @@ proc attack(ship, enemyShip: var ShipRecord; ammoIndex2: var int; accuracyBonus,
           batteringRam, harpoonGun}:
         continue
       var
-        gunnerIndex: int = -1
-        ammoIndex: int = -1
+        gunnerIndex, ammoIndex: ExtendedNatural = -1
         gunnerOrder: Natural = 1
         shoots: int = 0
         currentAccuracyBonus: int = 0
