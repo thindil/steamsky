@@ -693,12 +693,6 @@ type
     next*: nk_size
     when defined(nkIncludeCommandUserData):
       userdata*: nk_handle ## Interna Nuklear data
-  nk_command_scissor* {.importc: "struct nk_command_scissor",
-      completeStruct.} = object
-    ## Internal Nuklear type
-    header*: nk_command
-    x*, y*: cshort
-    w*, h*: cushort
   nk_command_buffer* {.importc: "struct nk_command_buffer".} = object
     ## Internal Nuklear type
   PNkCommandBuffer* = ptr nk_command_buffer
