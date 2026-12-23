@@ -204,7 +204,7 @@ proc showPlayerCrewOrders(dialog: var GameDialog; faction: FactionData)
           except:
             dialog = setError(message = "Can't set the tabs buttons.")
     if playerTab == 0:
-      setLayoutRowDynamic(height = labelHeight, cols = 3)
+      setLayoutRowDynamic(height = buttonHeight, cols = 3)
       label(str = "Position", alignment = centered)
       label(str = "Member", alignment = centered)
       label(str = "Order", alignment = centered)
@@ -413,7 +413,7 @@ proc showCombat*(state: var GameState; dialog: var GameDialog) {.raises: [],
           except:
             dialog = setError(message = "Can't set the tabs buttons.")
     if enemyTab == 0:
-      setLayoutRowDynamic(height = labelHeight, cols = 2)
+      setLayoutRowDynamic2(height = buttonHeight.int, cols = 2, ratio = [0.3.cfloat, 0.7])
       label(str = "Name:")
       colorLabel(str = enemyName, color = theme.colors[goldenColor])
       label(str = "Type:")
