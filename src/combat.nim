@@ -1033,9 +1033,12 @@ proc attack(ship, enemyShip: var ShipRecord; ammoIndex2: var int; accuracyBonus,
       var
         gunnerIndex, ammoIndex: ExtendedNatural = -1
         gunnerOrder: Natural = 1
+      {.ruleOff: "varDeclared".}
+      var
         shoots: int = 0
         currentAccuracyBonus: int = 0
         evadeBonus: int = 0
+      {.ruleOn: "varDeclared".}
       if module.mType == ModuleType2.harpoonGun:
         ammoIndex2 = module.harpoonIndex
       elif module.mType == ModuleType2.gun:
