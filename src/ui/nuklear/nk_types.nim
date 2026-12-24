@@ -687,12 +687,6 @@ type
     ## Internal Nuklear type
     begin*, `end`*, parent*, last*: nk_size
     active*: nk_bool
-  nk_command* {.importc: "struct nk_command", completeStruct.} = object
-    ## Internal Nuklear type
-    `type`*: CommandType
-    next*: nk_size
-    when defined(nkIncludeCommandUserData):
-      userdata*: nk_handle ## Interna Nuklear data
   nk_command_buffer* {.importc: "struct nk_command_buffer".} = object
     ## Internal Nuklear type
   PNkCommandBuffer* = ptr nk_command_buffer
