@@ -212,13 +212,13 @@ proc showPlayerCrewOrders(dialog: var GameDialog; faction: FactionData)
       setLayoutRowDynamic2(height = buttonHeight.int, cols = 2, ratio = [0.4.cfloat, 0.6])
       label(str = "Member:", alignment = centered)
       let newEngineer: Natural = comboList(items = engineerList,
-          selected = engineerIndex, itemHeight = labelHeight.int, x = 200, y = 150,
+          selected = engineerIndex, itemHeight = labelHeight.int, x = 225, y = 150,
           tooltip = "Select the crew member which will be the engineer during the combat. The sign + after name means that this crew member has engineering skill, the sign ++ after name means that his/her engineering skill is the best in the crew")
       if engineerIndex > 0:
         label(str = "Order:", alignment = centered)
         let newOrder: Natural = comboList(items = engineerOrders,
             selected = (engineerOrder - 1), itemHeight = labelHeight.int,
-                x = 200, y = 150, tooltip = "Select the order for the engineer")
+                x = 225, y = 150, tooltip = "Select the order for the engineer")
         if newOrder != engineerOrder - 1:
           engineerOrder = newOrder + 1
           if "sentientships" in faction.flags:
@@ -284,7 +284,7 @@ proc showPlayerCrewOrders(dialog: var GameDialog; faction: FactionData)
         setLayoutRowDynamic2(height = buttonHeight.int, cols = 2, ratio = [0.4.cfloat, 0.6])
         label(str = "Member:", alignment = centered)
         let newGunner: Natural = comboList(items = gunnerList,
-            selected = gunnersIndex[gunIndex], itemHeight = labelHeight.int, x = 200, y = 150,
+            selected = gunnersIndex[gunIndex], itemHeight = labelHeight.int, x = 225, y = 150,
             tooltip = "Select the crew member which will be operating the gun during the combat. The sign + after name means that this crew member has gunnery skill, the sign ++ after name means that his/her gunnery skill is the best in the crew")
         hasGunner = newGunner > 0
         if hasGunner:
@@ -298,7 +298,7 @@ proc showPlayerCrewOrders(dialog: var GameDialog; faction: FactionData)
               return
           label(str = "Order:", alignment = centered)
           let newOrder: Natural = comboList(items = gunnerOrders,
-              selected = (gun[2] - 1), itemHeight = labelHeight.int, x = 200, y = 150,
+              selected = (gun[2] - 1), itemHeight = labelHeight.int, x = 300, y = 150,
               tooltip = "Select the order for the gunner. Shooting in the selected part of enemy ship is less precise but always hit the selected part.")
           if newOrder != gun[2] - 1:
             gun[2] = newOrder + 1
