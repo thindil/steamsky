@@ -146,8 +146,8 @@ proc showPilotSettings(dialog: var GameDialog; faction: FactionData) {.raises: [
   let newPilot: Natural = comboList(items = pilotList,
       selected = pilotIndex, itemHeight = labelHeight.int, x = 225, y = 150,
       tooltip = "Select the crew member which will be the pilot during the combat. The sign + after name means that this crew member has piloting skill, the sign ++ after name means that his/her piloting skill is the best in the crew")
-  label(str = "Order:", alignment = centered)
   if pilotIndex > 0:
+    label(str = "Order:", alignment = centered)
     let newOrder: Natural = comboList(items = pilotOrders,
         selected = (pilotOrder - 1), itemHeight = labelHeight.int, x = 225, y = 150, tooltip = "Select the order for the pilot")
     if newOrder != pilotOrder - 1:
