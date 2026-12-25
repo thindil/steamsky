@@ -582,17 +582,16 @@ proc showBoarding*(state: var GameState; dialog: var GameDialog) {.raises: [],
     group(title = "Your crew:", flags = {windowBorder, windowTitle}):
       if dialog != none:
         windowDisable()
-      setLayoutRowDynamic(height = buttonHeight, cols = 3)
-      label(str = "Member", alignment = centered)
-      label(str = "Health", alignment = centered)
-      label(str = "Order", alignment = centered)
       var orderIndex: Natural = 0
       for index, member in playerShip.crew:
         if member.order != boarding:
           continue
+        setLayoutRowDynamic(height = buttonHeight, cols = 1)
         labelButton(title = member.name,
             tooltip = "Show information about the crew member."):
           showBoardingInfo(index = index, dialog = dialog)
+        setLayoutRowDynamic2(height = buttonHeight.int, cols = 2, ratio = [0.4.cfloat, 0.6])
+        label(str = "Health:", alignment = centered)
         var health: int = member.health
         changeStyle(field = progressbar,
           color = (if health == 100: theme.colors[greenColor]
@@ -600,6 +599,7 @@ proc showBoarding*(state: var GameState; dialog: var GameDialog) {.raises: [],
             else: theme.colors[redColor])):
           progressBar(value = health, maxValue = 100, modifyable = false,
               tooltip = "The crew member's health.")
+        label(str = "Order:", alignment = centered)
         let newOrder: Natural = comboList(items = ordersList,
           selected = (if boardingOrders[orderIndex] > -1: boardingOrders[orderIndex]
           else: ordersList.high), itemHeight = labelHeight.int, x = 200, y = 150,
