@@ -532,7 +532,7 @@ proc showCombat*(state: var GameState; dialog: var GameDialog) {.raises: [],
         dialog = setError(message = "Can't make next turn in combat.")
       if playerShip.crew[0].order == boarding:
         state = boarding
-  let heightDiff: float = buttonHeight * (if endCombat: 2 else: 3)
+  let heightDiff: float = buttonHeight * 3
   showLastMessages(theme = theme, dialog = dialog, inCombat = true,
     height = gameSettings.windowHeight.float - heightDiff - height - 8, state = state)
 
@@ -641,6 +641,6 @@ proc showBoarding*(state: var GameState; dialog: var GameDialog) {.raises: [],
       if playerShip.crew[0].order != boarding:
         state = combat
         updateParties()
-  let heightDiff: float = buttonHeight * (if endCombat: 2 else: 3)
+  let heightDiff: float = buttonHeight * 3
   showLastMessages(theme = theme, dialog = dialog, inCombat = true,
       height = gameSettings.windowHeight.float - heightDiff - height - 8, state = state)
