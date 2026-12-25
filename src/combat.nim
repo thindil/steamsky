@@ -537,7 +537,7 @@ proc meleeCombat(attackers, defenders: var seq[MemberData];
   var
     attackDone, riposte: bool = false
     attackerIndex: Natural = attackers.low
-    defenderIndex, orderIndex: Natural = 0
+    defenderIndex, orderIndex: ExtendedNatural = 0
 
   while attackerIndex < attackers.len:
     riposte = true
