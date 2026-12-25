@@ -379,7 +379,7 @@ proc showCombat*(state: var GameState; dialog: var GameDialog) {.raises: [],
     updateCrewLists()
   let
     height: float = gameSettings.windowHeight.float - (buttonHeight * 2) -
-        gameSettings.messagesPosition.float
+        gameSettings.messagesPosition.float + (if endCombat: buttonHeight else: 0)
     faction: FactionData = try:
         factionsList[playerShip.crew[0].faction]
       except:
