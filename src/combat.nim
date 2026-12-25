@@ -1118,7 +1118,7 @@ proc countDamageRange(damageRange: var Natural;
   ## * ammoIndex2  - the index of the ammunition in the enemy ship
   ##
   ## Returns modified parameters damageRange and ammoIndex2
-  var enemyWeaponIndex: int = -1
+  var enemyWeaponIndex: ExtendedNatural = -1
   for index, module in game.enemy.ship.modules:
     if module.durability == 0 or module.mType notin {ModuleType2.gun,
         batteringRam, harpoonGun}:
@@ -1132,7 +1132,7 @@ proc countDamageRange(damageRange: var Natural;
           module.ammoIndex
         else:
           module.harpoonIndex
-      var enemyAmmoIndex: int = -1
+      var enemyAmmoIndex: ExtendedNatural = -1
       if ammoIndex2 in game.enemy.ship.cargo.low .. game.enemy.ship.cargo.high:
         if itemsList[game.enemy.ship.cargo[ammoIndex2].protoIndex].itemType ==
             itemsTypesList[modulesList[module.protoIndex].value - 1]:
@@ -1191,14 +1191,14 @@ proc countBonuses(pilotIndex, engineerIndex: int; accuracyBonus, evadeBonus,
   else:
     accuracyBonus = 20
     evadeBonus = -10
-  var enemyPilotIndex: int = findMember(order = pilot,
+  var enemyPilotIndex: ExtendedNatural = findMember(order = pilot,
       shipCrew = game.enemy.ship.crew)
   if enemyPilotIndex > -1:
     accuracyBonus -= getSkillLevel(member = game.enemy.ship.crew[
         enemyPilotIndex], skillIndex = pilotingSkill)
   if engineerIndex > -1 or "sentientships" in factionsList[playerShip.crew[
       0].faction].flags:
-    let message: string = changeShipSpeed(speedValue = engineerOrder.ShipSpeed)
+    let message: MessageText = changeShipSpeed(speedValue = engineerOrder.ShipSpeed)
     if message.len > 0:
       addMessage(message = message, mType = orderMessage, color = red)
   speedBonus = 20 - (realSpeed(ship = playerShip) / 100).int
