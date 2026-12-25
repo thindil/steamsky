@@ -586,7 +586,7 @@ proc showBoarding*(state: var GameState; dialog: var GameDialog) {.raises: [],
       for index, member in playerShip.crew:
         if member.order != boarding:
           continue
-        setLayoutRowDynamic(height = buttonHeight, cols = 1)
+        setLayoutRowDynamic2(height = buttonHeight.int, cols = 1, ratio = [0.5.cfloat])
         labelButton(title = member.name,
             tooltip = "Show information about the crew member."):
           showBoardingInfo(index = index, dialog = dialog)
