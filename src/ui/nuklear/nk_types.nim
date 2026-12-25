@@ -682,11 +682,6 @@ type
     ## Internal Nuklear type
     mouse*: nk_mouse
     keyboard*: nk_keyboard
-  nk_popup_buffer* {.importc: "struct nk_popup_buffer",
-      completeStruct.} = object
-    ## Internal Nuklear type
-    begin*, `end`*, parent*, last*: nk_size
-    active*: nk_bool
   nk_command_buffer* {.importc: "struct nk_command_buffer".} = object
     ## Internal Nuklear type
   PNkCommandBuffer* = ptr nk_command_buffer
