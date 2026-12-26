@@ -602,7 +602,7 @@ proc showBoarding*(state: var GameState; dialog: var GameDialog) {.raises: [],
         label(str = "Order:", alignment = centered)
         let newOrder: Natural = comboList(items = ordersList,
           selected = (if boardingOrders[orderIndex] > -1: boardingOrders[orderIndex]
-          else: ordersList.high), itemHeight = labelHeight.int, x = 200, y = 150,
+          else: ordersList.high), itemHeight = labelHeight.int, x = 250, y = 150,
           tooltip = "The crew member current order.")
         if newOrder != boardingOrders[orderIndex]:
           boardingOrders[orderIndex] = (if newOrder == game.enemy.ship.crew.len: -1
