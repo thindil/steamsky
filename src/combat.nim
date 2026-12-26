@@ -1217,7 +1217,7 @@ proc combatTurn*() {.raises: [KeyError, IOError, ValueError,
     accuracyBonus, evadeBonus: int = 0
     speedBonus: int = 0
   {.ruleOn: "varDeclared".}
-  var ammoIndex2: int = -1
+  var ammoIndex2: ExtendedNatural = -1
 
   if findItem(inventory = playerShip.cargo, itemType = fuelType,
       itemQuality = any, craftBonus = any, craftMalus = any) == -1:
