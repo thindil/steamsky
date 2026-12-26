@@ -613,13 +613,12 @@ proc showBoarding*(state: var GameState; dialog: var GameDialog) {.raises: [],
     group(title = "Enemy's crew:", flags = {windowBorder, windowTitle}):
       if dialog != none:
         windowDisable()
-      setLayoutRowDynamic(height = buttonHeight, cols = 3)
-      label(str = "Member", alignment = centered)
-      label(str = "Health", alignment = centered)
-      label(str = "Order", alignment = centered)
       for index, member in game.enemy.ship.crew:
+        setLayoutRowDynamic2(height = buttonHeight.int, cols = 1, ratio = [0.5.cfloat])
         labelButton(title = member.name, tooltip = "Show information about the enemy's ship's crew member."):
           showBoardingInfo(index = index, inCrew = false, dialog = dialog)
+        setLayoutRowDynamic2(height = buttonHeight.int, cols = 2, ratio = [0.4.cfloat, 0.6])
+        label(str = "Health:", alignment = centered)
         var health: int = member.health
         changeStyle(field = progressbar,
           color = (if health == 100: theme.colors[greenColor]
@@ -627,6 +626,7 @@ proc showBoarding*(state: var GameState; dialog: var GameDialog) {.raises: [],
             else: theme.colors[redColor])):
           progressBar(value = health, maxValue = 100, modifyable = false,
               tooltip = "The enemy's ships's crew member's health.")
+        label(str = "Order:", alignment = centered)
         label(str = ($member.order).capitalizeAscii,
             tooltip = "The enemy's ship's crew member current order.")
   if endCombat:
