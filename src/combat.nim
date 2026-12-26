@@ -1212,10 +1212,12 @@ proc combatTurn*() {.raises: [KeyError, IOError, ValueError,
     RootEffect], contractual.} =
   ## One turn in the combat, between the ships and the crew members if there
   ## is boarding party on any ship.
+  {.ruleOff: "varDeclared".}
   var
     accuracyBonus, evadeBonus: int = 0
     speedBonus: int = 0
-    ammoIndex2: int = -1
+  {.ruleOn: "varDeclared".}
+  var ammoIndex2: int = -1
 
   if findItem(inventory = playerShip.cargo, itemType = fuelType,
       itemQuality = any, craftBonus = any, craftMalus = any) == -1:
