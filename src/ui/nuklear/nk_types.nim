@@ -674,14 +674,13 @@ type
     ## Internal Nuklear type
     down*: nk_bool
     clicked*: cuint
-  nk_keyboard* {.importc: "struct nk_keyboard", completeStruct.} = object
+  nk_keyboard* {.importc: "struct nk_keyboard".} = object
     ## Internal Nuklear type
     keys*, text*: pointer
     text_len*: cint
-  nk_input* {.importc: "struct nk_input", completeStruct.} = object
+  nk_input* {.importc: "struct nk_input".} = object
     ## Internal Nuklear type
     mouse*: nk_mouse
-    keyboard*: nk_keyboard
   nk_command_buffer* {.importc: "struct nk_command_buffer".} = object
     ## Internal Nuklear type
   PNkCommandBuffer* = ptr nk_command_buffer
