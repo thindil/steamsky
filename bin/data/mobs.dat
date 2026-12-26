@@ -890,10 +890,10 @@ Possible values for "slot": Weapon, Shield, Head, Torso, Arms, Legs, Tools.-->
   <skill level="5" name="Rhetoric"/>
   <skill level="5" name="Brawling"/>
   <skill level="5" name="Dodge"/>
-  <attribute level="3"/>
-  <attribute level="3"/>
-  <attribute level="3"/>
-  <attribute level="3"/>
+  <attribute level="6"/>
+  <attribute level="2"/>
+  <attribute level="2"/>
+  <attribute level="2"/>
   <priority name="Repair ship" value="Normal"/>
   <priority name="Manufacturing" value="Normal"/>
   <priority name="Upgrading ship" value="Normal"/>
