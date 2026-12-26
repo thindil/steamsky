@@ -48,6 +48,7 @@ All notable changes to this project will be documented in this file.
   remove
 - Better looking the list of available missions in bases
 - Redesigned ship to ship and boarding combat screens
+- Starting statistics of the player's undead character
 
 ### Fixed
 - Selecting the proper workshop from their list when showing crafting recipes
