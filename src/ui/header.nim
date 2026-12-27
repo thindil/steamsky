@@ -24,7 +24,7 @@ import ../[config, game, game2, maps, messages, shipscargo, shipsmovement, types
 import coreui, dialogs, errordialog, ordersmenu, setui, themes, waitmenu
 
 proc showResourcesInfo(fuelAmount, foodAmount,
-    drinksAmount: Natural) {.raises: [], tags: [RootEffect], contractual.} =
+    drinksAmount: ExtendedNatural) {.raises: [], tags: [RootEffect], contractual.} =
   ## Show information about food, drinks and fuel in the player's ship's cargo
   ##
   ## * fuelAmount   - the amount of fuel on the player's ship
@@ -48,34 +48,36 @@ proc showResourcesInfo(fuelAmount, foodAmount,
     tooltipText = "You can't travel anymore, because you don't have any fuel for ship."
   image(image = image, padding = Vec2(x: 5, y: 5), tooltip = tooltipText)
   colorLabel(str = $fuelAmount, color = color, tooltip = tooltipText)
-  if foodAmount > gameSettings.lowFood:
-    color = theme.colors[greenColor]
-    image = images[foodIcon]
-    tooltipText = "The amount of food in the ship's cargo."
-  elif foodAmount > 0:
-    color = theme.colors[goldenColor]
-    image = images[lowFoodIcon]
-    tooltipText = "Low level of food on ship. Only " & $foodAmount & " left."
-  else:
-    color = theme.colors[redColor]
-    image = images[noFoodIcon]
-    tooltipText = "You don't have any food in ship but your crew needs them to live."
-  image(image = image, padding = Vec2(x: 5, y: 5), tooltip = tooltipText)
-  colorLabel(str = $foodAmount, color = color, tooltip = tooltipText)
-  if drinksAmount > gameSettings.lowFood:
-    color = theme.colors[greenColor]
-    image = images[drinksIcon]
-    tooltipText = "The amount of drinks in the ship's cargo."
-  elif drinksAmount > 0:
-    color = theme.colors[goldenColor]
-    image = images[lowDrinksIcon]
-    tooltipText = "Low level of drinks on ship. Only " & $drinksAmount & " left."
-  else:
-    color = theme.colors[redColor]
-    image = images[noDrinksIcon]
-    tooltipText = "You don't have any drinks in ship but your crew needs them to live."
-  image(image = image, padding = Vec2(x: 5, y: 5), tooltip = tooltipText)
-  colorLabel(str = $drinksAmount, color = color, tooltip = tooltipText)
+  if foodAmount > -1:
+    if foodAmount > gameSettings.lowFood:
+      color = theme.colors[greenColor]
+      image = images[foodIcon]
+      tooltipText = "The amount of food in the ship's cargo."
+    elif foodAmount > 0:
+      color = theme.colors[goldenColor]
+      image = images[lowFoodIcon]
+      tooltipText = "Low level of food on ship. Only " & $foodAmount & " left."
+    else:
+      color = theme.colors[redColor]
+      image = images[noFoodIcon]
+      tooltipText = "You don't have any food in ship but your crew needs them to live."
+    image(image = image, padding = Vec2(x: 5, y: 5), tooltip = tooltipText)
+    colorLabel(str = $foodAmount, color = color, tooltip = tooltipText)
+  if drinksAmount > -1:
+    if drinksAmount > gameSettings.lowFood:
+      color = theme.colors[greenColor]
+      image = images[drinksIcon]
+      tooltipText = "The amount of drinks in the ship's cargo."
+    elif drinksAmount > 0:
+      color = theme.colors[goldenColor]
+      image = images[lowDrinksIcon]
+      tooltipText = "Low level of drinks on ship. Only " & $drinksAmount & " left."
+    else:
+      color = theme.colors[redColor]
+      image = images[noDrinksIcon]
+      tooltipText = "You don't have any drinks in ship but your crew needs them to live."
+    image(image = image, padding = Vec2(x: 5, y: 5), tooltip = tooltipText)
+    colorLabel(str = $drinksAmount, color = color, tooltip = tooltipText)
 
 proc showNotifications(speed: float; havePilot, haveEngineer, haveTrader,
     haveUpgrader, haveCleaner, haveRepairman, haveGunner, needRepairs,
@@ -445,12 +447,12 @@ proc showHeader*(dialog: var GameDialog; close: CloseDestination = none;
       except KeyError:
         dialog = setError(message = "Can't get fuel amount.")
         return true
-    foodAmount: Natural = try:
+    foodAmount: ExtendedNatural = try:
         getItemsAmount(iType = "Food")
       except KeyError:
         dialog = setError(message = "Can't get food amount.")
         return true
-    drinksAmount: Natural = try:
+    drinksAmount: ExtendedNatural = try:
         getItemsAmount(iType = "Drinks")
       except KeyError:
         dialog = setError(message = "Can't get drinks amount.")
@@ -537,18 +539,20 @@ proc showHeader*(dialog: var GameDialog; close: CloseDestination = none;
     except:
       dialog = setError(message = "Can't set fuel text width")
       return true
-    rowTemplateStatic(width = buttonHeight)
-    try:
-      rowTemplateStatic(width = getTextWidth(text = $foodAmount))
-    except:
-      dialog = setError(message = "Can't set food text width")
-      return true
-    rowTemplateStatic(width = buttonHeight)
-    try:
-      rowTemplateStatic(width = getTextWidth(text = $drinksAmount))
-    except:
-      dialog = setError(message = "Can't set drinks text width")
-      return true
+    if foodAmount > -1:
+      rowTemplateStatic(width = buttonHeight)
+      try:
+        rowTemplateStatic(width = getTextWidth(text = $foodAmount))
+      except:
+        dialog = setError(message = "Can't set food text width")
+        return true
+    if drinksAmount > -1:
+      rowTemplateStatic(width = buttonHeight)
+      try:
+        rowTemplateStatic(width = getTextWidth(text = $drinksAmount))
+      except:
+        dialog = setError(message = "Can't set drinks text width")
+        return true
     if speed < 0.5:
       rowTemplateStatic(width = buttonHeight)
     if not havePilot:
