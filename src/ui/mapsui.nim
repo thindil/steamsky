@@ -507,17 +507,20 @@ proc moveShipToDestination(dialog: var GameDialog; state: var GameState): Natura
         discard
     if dialog == none:
       try:
+        let
+          foodAmount: ExtendedNatural = getItemsAmount(iType = "Food")
+          drinksAmount: ExtendedNatural = getItemsAmount(iType = "Drinks")
         if getItemAmount(itemType = fuelType) <= gameSettings.lowFuel:
           dialog = setMessage(message = "Your fuel level is dangerously low.",
               title = "Low fuel level")
           result = 4
           break
-        elif getItemsAmount(iType = "Food") <= gameSettings.lowFood:
+        elif foodAmount > -1 and foodAmount <= gameSettings.lowFood:
           dialog = setMessage(message = "Your food level is dangerously low.",
               title = "Low food level")
           result = 4
           break
-        elif getItemsAmount(iType = "Drinks") <= gameSettings.lowDrinks:
+        elif drinksAmount > -1 and drinksAmount <= gameSettings.lowDrinks:
           dialog = setMessage(message = "Your drinks level is dangerously low.",
               title = "Low drinks level")
           result = 4
