@@ -132,14 +132,15 @@ proc getItemAmount*(itemType: string): Natural {.raises: [KeyError],
       if itemsList[item.protoIndex].itemType == itemType:
         result += item.amount
 
-proc getItemsAmount*(iType: string): Natural {.raises: [KeyError],
+proc getItemsAmount*(iType: string): ExtendedNatural {.raises: [KeyError],
     tags: [], contractual.} =
   ## Get the amount of selected consumable items in the player's ship's cargo
   ##
   ## * iType - the type of consumables to check, should be Drinks or Food
   ##
   ## Returns the amount of the selected consumable items in the player's ships'
-  ## cargo.
+  ## cargo. If the player's ship's crew members don't need the selected type of
+  ## item, return -1.
   require:
     iType.len > 0
   body:
@@ -147,7 +148,7 @@ proc getItemsAmount*(iType: string): Natural {.raises: [KeyError],
       for member in playerShip.crew:
         let faction: FactionData = factionsList[member.faction]
         if faction.drinksTypes.len == 0:
-          result = gameSettings.lowDrinks + 1
+          result = -1
         else:
           result = 0
           for drinkType in faction.drinksTypes:
@@ -158,7 +159,7 @@ proc getItemsAmount*(iType: string): Natural {.raises: [KeyError],
       for member in playerShip.crew:
         let faction: FactionData = factionsList[member.faction]
         if faction.foodTypes.len == 0:
-          result = gameSettings.lowFood + 1
+          result = -1
         else:
           result = 0
           for foodType in faction.foodTypes:
