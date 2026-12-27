@@ -49,6 +49,8 @@ All notable changes to this project will be documented in this file.
 - Better looking the list of available missions in bases
 - Redesigned ship to ship and boarding combat screens
 - Starting statistics of the player's undead character
+- Show information about owned food and drinks only when needed. For example,
+  Undead faction doesn't need food and drinks.
 
 ### Fixed
 - Selecting the proper workshop from their list when showing crafting recipes
