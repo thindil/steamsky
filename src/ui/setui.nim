@@ -89,6 +89,8 @@ proc setCargoText(baseIndex: ExtendedBasesRange;
     except:
       dialog = setError(message = "Can't get the width of the money text.")
       return
+    if index mod 2 == 1:
+      cargoWidth[index] += 90
 
 #######################
 # Setting the school UI
@@ -380,12 +382,14 @@ proc refreshItemsList*(dialog: var GameDialog) {.raises: [], tags: [RootEffect],
   else:
     moneyText.add(y = " " & location & " has ")
     moneyText.add(y = $baseCargo[0].amount & " " & moneyName)
-  for text in moneyText:
+  for index, text in moneyText:
     try:
       moneyWidth.add(y = text.getTextWidth)
     except:
       dialog = setError(message = "Can't get the width of the money text.")
       return
+    if index mod 2 == 1:
+      moneyWidth[index] += 100
   setCargoText(baseIndex = baseIndex, dialog = dialog)
 
 proc setTrade*(dialog: var GameDialog) {.raises: [], tags: [RootEffect],
