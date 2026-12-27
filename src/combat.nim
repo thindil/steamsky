@@ -1226,7 +1226,9 @@ proc combatTurn*() {.raises: [KeyError, IOError, ValueError,
     death(memberIndex = 0, reason = "fall of the ship", ship = playerShip)
     endCombat = true
     return
+  {.ruleOff: "varDeclared".}
   var chanceForRun: int = 0
+  {.ruleOn: "varDeclared".}
   turnNumber.inc
   case game.enemy.combatAi
   of attacker:
