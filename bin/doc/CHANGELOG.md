@@ -51,6 +51,8 @@ All notable changes to this project will be documented in this file.
 - Starting statistics of the player's undead character
 - Show information about owned food and drinks only when needed. For example,
   Undead faction doesn't need food and drinks.
+- Show warning about low level of food and drinks during travelling only when
+  crew members need them
 
 ### Fixed
 - Selecting the proper workshop from their list when showing crafting recipes
