@@ -65,13 +65,13 @@ proc countHeight(baseIndex: ExtendedBasesRange;
   ## * dialog - the current in-game dialog displayed on the screen
   ##
   ## Returns the modified parameters dialog if error happened.
-  result = (buttonHeight * 2).Positive + 20
+  result = (buttonHeight * 2).Positive + 10
   if playerShip.speed == docked:
     result += buttonHeight.Positive
     if getBasePopulation(baseIndex = baseIndex) == empty:
       result += buttonHeight.Positive + 5
     else:
-      result += buttonHeight.Positive
+      result += buttonHeight.Positive + 10
       if haveTrader:
         result += (buttonHeight.Positive * 2) + 10
         if skyBases[baseIndex].recruits.len > 0:
