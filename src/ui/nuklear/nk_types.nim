@@ -670,10 +670,6 @@ type
     when defined(nkButtonTriggerOnRelease):
       down_pos*: nk_vec2
         ## Internal Nuklear type
-  nk_key* {.importc: "struct nk_key", completeStruct.} = object
-    ## Internal Nuklear type
-    down*: nk_bool
-    clicked*: cuint
   nk_input* {.importc: "struct nk_input".} = object
     ## Internal Nuklear type
     mouse*: nk_mouse
