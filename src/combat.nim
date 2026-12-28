@@ -1241,7 +1241,7 @@ proc combatTurn*() {.raises: [KeyError, IOError, ValueError,
     discard
   if chanceForRun > 1 and getRandom(min = 1, max = 100) < chanceForRun:
     game.enemy.combatAi = coward
-  var pilotIndex, engineerIndex: int = -1
+  var pilotIndex, engineerIndex: ExtendedNatural = -1
   for index, member in playerShip.crew:
     case member.order
     of pilot:
