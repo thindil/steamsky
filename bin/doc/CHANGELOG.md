@@ -85,6 +85,7 @@ All notable changes to this project will be documented in this file.
   of the player's ship's info screen
 - Showing the known bases based on their type
 - Size of the orders' menu when the player is at a base
+- Crash when setting the new home base without enough money
 
 ## [12.9] - 2026-11-01
 
