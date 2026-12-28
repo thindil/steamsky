@@ -1289,10 +1289,12 @@ proc combatTurn*() {.raises: [KeyError, IOError, ValueError,
     speedBonus = -10
   accuracyBonus += speedBonus
   evadeBonus -= speedBonus
+  {.ruleOff: "varDeclared".}
   var distanceTraveled: int = if enemyPilotOrder < 4: -(realSpeed(
       ship = game.enemy.ship))
       else:
         realSpeed(ship = game.enemy.ship)
+  {.ruleOn: "varDeclared".}
   if pilotIndex > -1:
     case pilotOrder
     of 1, 3:
