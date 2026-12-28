@@ -511,7 +511,7 @@ type
 proc initInventoryData*(protoIndex: Natural; amount: Positive;
     name: ObjectName = ""; durability: ItemsDurability = 100;
     price: Natural = 0; quality: ObjectQuality = normal;
-    craftBonus: CraftBonuses = none;
+    craftBonus: CraftBonuses = CraftBonuses.none;
     craftMalus: CraftMaluses = CraftMaluses.none): InventoryData {.raises: [],
     tags: [], contractual.} =
   ## Create a new data structure for the item in an inventory
