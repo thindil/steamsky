@@ -84,6 +84,7 @@ All notable changes to this project will be documented in this file.
 - Size of last messages window in the general, crew and modules info sections
   of the player's ship's info screen
 - Showing the known bases based on their type
+- Size of the orders' menu when the player is at a base
 
 ## [12.9] - 2026-11-01
 
