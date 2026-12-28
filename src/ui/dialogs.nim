@@ -179,25 +179,24 @@ proc showQuestion*(dialog: var GameDialog; state: var GameState) {.raises: [],
           if moneyAmount == 0:
             dialog = setMessage(message = "You don't have any " & moneyName &
                 " for change ship home base.", title = "No money")
-            return
-          let price: Natural = questionData.data.parseInt
-          if moneyAmount < price:
-            dialog = setMessage(message = "You don't have enough " & moneyName &
-                " for change ship home base.", title = "No money")
-            return
-          playerShip.homeBase = skyMap[playerShip.skyX][
-              playerShip.skyY].baseIndex
-          updateMoney(memberIndex = -1, amount = -price, quality = any)
-          addMessage(message = "You changed your ship home base to: " &
-              skyBases[playerShip.homeBase].name, mType = otherMessage)
-          let traderIndex: int = findMember(order = talk)
-          gainExp(amount = 1, skillNumber = talkingSkill,
-              crewIndex = traderIndex)
-          try:
-            updateGame(minutes = 10)
-          except:
-            dialog = setError(message = "Can't update the game.")
-            return
+          else:
+            let price: Natural = questionData.data.parseInt
+            if moneyAmount < price:
+              dialog = setMessage(message = "You don't have enough " & moneyName &
+                  " for change ship home base.", title = "No money")
+            else:
+              playerShip.homeBase = skyMap[playerShip.skyX][
+                  playerShip.skyY].baseIndex
+              updateMoney(memberIndex = -1, amount = -price, quality = any)
+              addMessage(message = "You changed your ship home base to: " &
+                  skyBases[playerShip.homeBase].name, mType = otherMessage)
+              let traderIndex: int = findMember(order = talk)
+              gainExp(amount = 1, skillNumber = talkingSkill,
+                  crewIndex = traderIndex)
+              try:
+                updateGame(minutes = 10)
+              except:
+                dialog = setError(message = "Can't update the game.")
         of finishGame:
           try:
             death(memberIndex = 0, reason = "retired after finished the game",
