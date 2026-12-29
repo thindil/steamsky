@@ -1,4 +1,4 @@
-# Copyright 2023-2025 Bartek thindil Jasicki
+# Copyright 2023-2026 Bartek thindil Jasicki
 #
 # This file is part of Steam Sky.
 #
@@ -21,9 +21,13 @@ import std/[logging, paths, strutils, tables, xmlparser, xmltree]
 import contracts
 import basestypes, careers, game, log, types
 
-type HelpData = object
-  index*: string
-  text*: string
+type
+  HelpIndex = string
+  HelpText = string
+
+  HelpData = object
+    index*: string
+    text*: string
 
 var helpList*: OrderedTable[string, HelpData] = initOrderedTable[string,
     HelpData]() ## The whole in-game help
