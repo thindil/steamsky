@@ -196,8 +196,6 @@ proc dockShip*(docking: bool; escape: bool = false): ErrorMessage {.raises: [
     playerShip.speed = docked
     updateGame(minutes = 10)
   else:
-    playerShip.speed = parseEnum[ShipSpeed](s = (
-        $gameSettings.undockSpeed).toLowerAscii)
     if (realSpeed(ship = playerShip).float / 1_000.0) < 0.5:
       return "You can't undock because your ship is overloaded."
     if escape:
@@ -262,6 +260,8 @@ proc dockShip*(docking: bool; escape: bool = false): ErrorMessage {.raises: [
         addMessage(message = "Ship undocked from base " & skyBases[
             baseIndex].name & ". You also paid " & $dockingCost & " " &
             moneyName & " of docking fee.", mType = orderMessage)
+    playerShip.speed = parseEnum[ShipSpeed](s = (
+        $gameSettings.undockSpeed).toLowerAscii)
 
 proc countFuelNeeded*(): int {.raises: [], tags: [], contractual.} =
   ## Count the amount of needed fuel to travel by one map cell by the player's
