@@ -178,6 +178,7 @@ proc dockingOrder(escape: bool = false; dialog: var GameDialog;
   ## Returns the modified parameters dialog if error happened. Additionally,
   ## modified parameter state when the player undock from a base.
   var message: string = ""
+  closePopup()
   if playerShip.speed == docked:
     try:
       message = dockShip(docking = false, escape = escape)
@@ -203,7 +204,6 @@ proc dockingOrder(escape: bool = false; dialog: var GameDialog;
       return
   if playerShip.speed != docked:
     dialog = none
-    closePopup()
 
 proc completeMission(dialog: var GameDialog) {.raises: [], tags: [RootEffect],
     contractual.} =
