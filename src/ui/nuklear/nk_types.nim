@@ -662,9 +662,9 @@ type
     clicked_pos*: nk_vec2
   ButtonsArray* = array[Buttons.max, nk_mouse_button]
     ## The array of mouse buttons
-  nk_mouse* {.importc: "struct nk_mouse", completeStruct.} = object
+  nk_mouse* {.importc: "struct nk_mouse".} = object
     ## Internal Nuklear type
-    delta*, pos*, prev*, scroll_delta*, : nk_vec2
+    delta*, pos*, prev* : nk_vec2
     buttons*: pointer
     grab*, grabbed*, ungrab*: uint8
     when defined(nkButtonTriggerOnRelease):
