@@ -88,6 +88,7 @@ All notable changes to this project will be documented in this file.
 - Crash when setting the new home base without enough money
 - Undocking from bases when the player's ship is overloaded
 - Crash when trying to undock from a base with overloaded ship
+- Crash when starting a combat during a story
 
 ## [12.9] - 2026-11-01
 
