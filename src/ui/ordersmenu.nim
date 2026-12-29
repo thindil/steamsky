@@ -489,7 +489,6 @@ proc executeStory(dialog: var GameDialog; state: var GameState) {.raises: [],
       let tokens: seq[string] = currentStory.data.split(sep = ';')
       if step.finishCondition == destroyShip:
         if startCombat(enemyIndex = tokens[2].parseInt, newCombat = false):
-          closePopup()
           setCombat(state = state, dialog = dialog)
           return
       if currentStory.currentStep > -3:
