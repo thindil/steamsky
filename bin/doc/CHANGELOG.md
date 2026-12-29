@@ -86,6 +86,7 @@ All notable changes to this project will be documented in this file.
 - Showing the known bases based on their type
 - Size of the orders' menu when the player is at a base
 - Crash when setting the new home base without enough money
+- Undocking from bases when the player's ship is overloaded
 
 ## [12.9] - 2026-11-01
 
