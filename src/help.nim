@@ -26,8 +26,8 @@ type
   HelpText = string
 
   HelpData = object
-    index*: string
-    text*: string
+    index*: HelpIndex
+    text*: HelpText
 
 var helpList*: OrderedTable[string, HelpData] = initOrderedTable[string,
     HelpData]() ## The whole in-game help
