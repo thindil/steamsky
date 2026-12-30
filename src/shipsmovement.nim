@@ -196,7 +196,7 @@ proc dockShip*(docking: bool; escape: bool = false): ErrorMessage {.raises: [
     playerShip.speed = docked
     updateGame(minutes = 10)
   else:
-    if (realSpeed(ship = playerShip).float / 1_000.0) < 0.5:
+    if (realSpeed(ship = playerShip, infoOnly = true).float / 1_000.0) < 0.5:
       return "You can't undock because your ship is overloaded."
     if escape:
       let roll: Positive = getRandom(min = 1, max = 100)
