@@ -654,11 +654,9 @@ type
     scrollh*, scrollv*: nk_style_scrollbar
     tab*: nk_style_tab
     combo*: nk_style_combo
-  nk_mouse_button* {.importc: "struct nk_mouse_button",
-      completeStruct.} = object
+  nk_mouse_button* {.importc: "struct nk_mouse_button".} = object
     ## Internal Nuklear type
     down*: nk_bool
-    clicked*: cuint
     clicked_pos*: nk_vec2
   ButtonsArray* = array[Buttons.max, nk_mouse_button]
     ## The array of mouse buttons
