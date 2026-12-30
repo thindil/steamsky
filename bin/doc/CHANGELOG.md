@@ -89,6 +89,7 @@ All notable changes to this project will be documented in this file.
 - Undocking from bases when the player's ship is overloaded
 - Crash when trying to undock from a base with overloaded ship
 - Crash when starting a combat during a story
+- Checking for the player's ship's weight when undocking from a base
 
 ## [12.9] - 2026-11-01
 
