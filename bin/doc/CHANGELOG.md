@@ -90,6 +90,7 @@ All notable changes to this project will be documented in this file.
 - Crash when trying to undock from a base with overloaded ship
 - Crash when starting a combat during a story
 - Checking for the player's ship's weight when undocking from a base
+- Information about money in a base not updating after buying or selling items
 
 ## [12.9] - 2026-11-01
 
