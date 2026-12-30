@@ -554,7 +554,6 @@ proc startMission(dialog: var GameDialog; state: var GameState) {.raises: [],
         if not startsCombat:
           uMission = true
   if startsCombat:
-    closePopup()
     setCombat(state = state, dialog = dialog)
     return
   if uMission:
