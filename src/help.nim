@@ -29,6 +29,16 @@ type
     index*: HelpIndex
     text*: HelpText
 
+proc initHelpData(index: HelpIndex = "",
+    text: HelpText = ""): HelpData {.raises: [], tags: [], contractual.} =
+  ## Create a new data structure for the help entry
+  ##
+  ## * index - the index of the help entry
+  ## * text  - the text of the help entry
+  ##
+  ## Returns the new structure with information about the selected help entry
+  return HelpData(index: index, text: text)
+
 var helpList*: OrderedTable[string, HelpData] = initOrderedTable[string,
     HelpData]() ## The whole in-game help
 
