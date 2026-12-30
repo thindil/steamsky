@@ -322,6 +322,10 @@ proc refreshItemsList*(dialog: var GameDialog) {.raises: [], tags: [RootEffect],
   ##
   ## Returns the modified parameter dialog. It is modified if any error
   ## happened.
+  if baseIndex > 0:
+    baseCargo = skyBases[baseIndex].cargo
+  else:
+    baseCargo = traderCargo
   if itemsSortOrder == defaultItemsSortOrder:
     itemsIndexes = @[]
     for index in playerShip.cargo.low .. playerShip.cargo.high:
@@ -409,11 +413,9 @@ proc setTrade*(dialog: var GameDialog) {.raises: [], tags: [RootEffect],
   eventIndex = skyMap[playerShip.skyX][playerShip.skyY].eventIndex
   if baseIndex > 0:
     baseType = skyBases[baseIndex].baseType
-    baseCargo = skyBases[baseIndex].cargo
     location = "Base"
   else:
     baseType = "0"
-    baseCargo = traderCargo
     location = "Ship"
   refreshItemsList(dialog = dialog)
   if dialog == GameDialog.errorDialog:
