@@ -91,6 +91,7 @@ All notable changes to this project will be documented in this file.
 - Crash when starting a combat during a story
 - Checking for the player's ship's weight when undocking from a base
 - Information about money in a base not updating after buying or selling items
+- Typo in buying items message
 
 ## [12.9] - 2026-11-01
 
