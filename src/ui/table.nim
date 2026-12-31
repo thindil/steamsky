@@ -54,7 +54,9 @@ proc addHeader*(headers: openArray[HeaderData]; ratio: openArray[cfloat];
   ## happened.
   setLayoutRowStatic2(height = buttonHeight.int, cols = headers.len, ratio = ratio)
   for header in headers:
-    labelButton(title = header.label, tooltip = "Press mouse button to sort the " &
+    labelButton(title = header.label, tooltip = "Press mouse " & (
+          if gameSettings.rightButton: "right" else: "left") &
+          " button to sort the " &
         tooltip & "."):
       code(sortAsc = header.sortAsc, sortDesc = header.sortDesc,
           dialog = dialog)
