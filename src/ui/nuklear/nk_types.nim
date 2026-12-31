@@ -635,25 +635,12 @@ type
     sym_normal*, sym_hover*, sym_active*: SymbolType
     border*, rounding*, color_factor*, disabled_factor*: cfloat
     content_padding*, button_padding*, spacing*: nk_vec2
-  nk_style* {.importc: "struct nk_style", completeStruct.} = object
+  nk_style* {.importc: "struct nk_style".} = object
     ## Internal Nuklear type
     window*: nk_style_window
-    button*, contextual_button*, menu_button*: nk_style_button
-    progress*, property*: nk_style_progress
+    button*: nk_style_button
+    progress*: nk_style_progress
     font*: PNkUserFont
-    text*: nk_style_text
-    cursor_active*, cursor_last*: PNkCursor
-    cursors*: pointer
-    cursor_visible*: cint
-    option*, checkbox*: nk_style_toggle
-    selectable*: nk_style_selectable
-    slider*: nk_style_slider
-    knob*: nk_style_knob
-    edit*: nk_style_edit
-    chart*: nk_style_chart
-    scrollh*, scrollv*: nk_style_scrollbar
-    tab*: nk_style_tab
-    combo*: nk_style_combo
   nk_mouse_button* {.importc: "struct nk_mouse_button".} = object
     ## Internal Nuklear type
     down*: nk_bool
