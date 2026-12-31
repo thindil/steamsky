@@ -26,8 +26,8 @@ type
   HelpText = string
 
   HelpData = object
-    index*: HelpIndex
-    text*: HelpText
+    index: HelpIndex
+    text: HelpText
 
 proc initHelpData(index: HelpIndex = "",
     text: HelpText = ""): HelpData {.raises: [], tags: [], contractual.} =
@@ -38,6 +38,11 @@ proc initHelpData(index: HelpIndex = "",
   ##
   ## Returns the new structure with information about the selected help entry
   return HelpData(index: index, text: text)
+
+typeGetterSetter(baseType = HelpData, varName = helpEntry, name = index,
+    typ = HelpIndex)
+typeGetterSetter(baseType = HelpData, varName = helpEntry, name = text,
+    typ = HelpText)
 
 var helpList*: OrderedTable[string, HelpData] = initOrderedTable[string,
     HelpData]() ## The whole in-game help
