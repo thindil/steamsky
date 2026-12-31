@@ -56,7 +56,7 @@ proc loadHelp*(fileName: Path) {.raises: [DataLoadingError,
     ($fileName).len > 0
   body:
     var
-      helpTitle: string = ""
+      helpTitle: XmlAttribute = ""
       helpEntry: HelpData = initHelpData()
     let helpXml: XmlNode = try:
         loadXml(path = $fileName)
@@ -67,7 +67,7 @@ proc loadHelp*(fileName: Path) {.raises: [DataLoadingError,
     for helpNode in helpXml:
       if helpNode.kind != xnElement:
         continue
-      let helpIndex: string = helpNode.attr(name = "index")
+      let helpIndex: HelpIndex = helpNode.attr(name = "index")
       helpTitle = helpNode.attr(name = "title")
       let helpAction: DataAction = try:
             parseEnum[DataAction](s = helpNode.attr(
@@ -93,7 +93,7 @@ proc loadHelp*(fileName: Path) {.raises: [DataLoadingError,
             initHelpData(index = helpIndex)
         else:
           initHelpData(index = helpIndex)
-      var text: string = helpNode.innerText()
+      var text: HelpText = helpNode.innerText()
       if text.len() > 0:
         helpEntry.text = text
       if helpAction == DataAction.add:
