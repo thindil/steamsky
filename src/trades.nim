@@ -272,7 +272,7 @@ proc buyItems*(baseItemIndex: Natural; amount: string) {.raises: [
   gainExp(amount = 1, skillNumber = talkingSkill, crewIndex = traderIndex)
   let gain: GainAmount = (buyAmount * price) - cost
   addMessage(message = "You bought " & $buyAmount & " " & itemName & " for " &
-      $cost & " " & moneyName & "." & (if gain == 0: "" else: "You " & (
+      $cost & " " & moneyName & "." & (if gain == 0: "" else: " You " & (
       if gain > 0: "gain " else: "lost ") & $(gain.abs) & " " & moneyName &
       " compared to the base price."), mType = tradeMessage)
   if baseIndex == 0 and eventIndex > -1:
