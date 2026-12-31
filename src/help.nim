@@ -52,7 +52,7 @@ proc loadHelp*(fileName: Path) {.raises: [DataLoadingError,
   body:
     var
       helpTitle: string = ""
-      helpEntry: HelpData = HelpData()
+      helpEntry: HelpData = initHelpData()
     let helpXml: XmlNode = try:
         loadXml(path = $fileName)
       except XmlError, ValueError, IOError, OSError, Exception:
@@ -85,9 +85,9 @@ proc loadHelp*(fileName: Path) {.raises: [DataLoadingError,
           try:
             helpList[helpTitle]
           except ValueError:
-            HelpData(index: helpIndex)
+            initHelpData(index = helpIndex)
         else:
-          HelpData(index: helpIndex)
+          initHelpData(index = helpIndex)
       var text: string = helpNode.innerText()
       if text.len() > 0:
         helpEntry.text = text
