@@ -266,11 +266,11 @@ proc showModuleDamage(module: ModuleData; dialog: var GameDialog) {.raises: [],
       dialog = setError(message = "Can't count the module's max value.")
       return
   if module.maxDurability < moduleMaxValue:
-    setLayoutRowStatic2(height = buttonHeight.int, cols = 4, ratio = [col1.cfloat,
-        col2c, 100, 100])
+    setLayoutRowStatic2(height = buttonHeight.int, cols = 4, ratio = [
+        col1.cfloat, col2c, 100, 100])
   else:
-    setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio = [col1.cfloat,
-        col2b, 100])
+    setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio = [
+        col1.cfloat, col2b, 100])
   label(str = "Status:")
   let damagePercent: float = (module.durability.float /
         module.maxDurability.float)
@@ -319,7 +319,8 @@ proc showModuleDamage(module: ModuleData; dialog: var GameDialog) {.raises: [],
     restoreButtonStyle()
   if module.maxDurability < moduleMaxValue:
     addUpgradeButton(upgradeType = durability,
-        buttonTooltip = "module's durability.", module = module, dialog = dialog)
+        buttonTooltip = "module's durability.", module = module,
+        dialog = dialog)
 
 proc showModuleUpgrade(module: ModuleData; dialog: var GameDialog) {.raises: [],
     tags: [RootEffect], contractual.} =
@@ -380,11 +381,11 @@ proc showModuleUpgrade(module: ModuleData; dialog: var GameDialog) {.raises: [],
   if maxUpgrade == 0:
     maxUpgrade = 1
   if playerShip.upgradeModule == moduleIndex:
-    setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio = [col1.cfloat,
-        col2b, 100])
+    setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio = [
+        col1.cfloat, col2b, 100])
   else:
-    setLayoutRowStatic2(height = buttonHeight.int, cols = 2, ratio = [col1.cfloat,
-        col2a])
+    setLayoutRowStatic2(height = buttonHeight.int, cols = 2, ratio = [
+        col1.cfloat, col2a])
   label(str = "Upgrade progress:")
   var upgradePercent: int = 100 - ((module.upgradeProgress.float /
       maxUpgrade.float) * 100.0).int
@@ -428,11 +429,11 @@ proc showEngineInfo(module: ModuleData; dialog: var GameDialog) {.raises: [],
       dialog = setError(message = "Can't count the module max value.")
       return
   if module.maxDurability < moduleMaxValue2:
-    setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio = [col1.cfloat,
-        col2b, 100])
+    setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio = [
+        col1.cfloat, col2b, 100])
   else:
-    setLayoutRowStatic2(height = buttonHeight.int, cols = 2, ratio = [col1.cfloat,
-        col2a])
+    setLayoutRowStatic2(height = buttonHeight.int, cols = 2, ratio = [
+        col1.cfloat, col2a])
   label(str = "Max power:")
   colorLabel(str = $module.power & (if module.power ==
       moduleMaxValue2: " (max upgrade)" else: ""), color = theme.colors[goldenColor])
@@ -446,15 +447,17 @@ proc showEngineInfo(module: ModuleData; dialog: var GameDialog) {.raises: [],
       dialog = setError(message = "Can't count the module's max value (2).")
       return
   if module.maxDurability > moduleMaxValue2:
-    setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio = [col1.cfloat,
-        col2b, 100])
+    setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio = [
+        col1.cfloat, col2b, 100])
   else:
-    setLayoutRowStatic2(height = buttonHeight.int, cols = 2, ratio = [col1.cfloat, col2a])
+    setLayoutRowStatic2(height = buttonHeight.int, cols = 2, ratio = [
+        col1.cfloat, col2a])
   label(str = "Fuel usage:")
   colorLabel(str = $module.fuelUsage & (if moduleMaxValue2 ==
       module.fuelUsage: " (max upgrade)" else: ""), color = theme.colors[goldenColor])
   if module.fuelUsage > moduleMaxValue2:
-    addUpgradeButton(upgradeType = value, buttonTooltip = "engine's fuel usage.",
+    addUpgradeButton(upgradeType = value,
+        buttonTooltip = "engine's fuel usage.",
         module = module, dialog = dialog)
   # Show engine state
   setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio = [col1.cfloat,
@@ -468,6 +471,8 @@ proc showEngineInfo(module: ModuleData; dialog: var GameDialog) {.raises: [],
     label: string = "    " & (if module.disabled: "On" else: "Off")
     icon: PImage = (if module.disabled: images[powerOnIcon] else:
       images[powerOffIcon])
+  setButtonStyle(field = textNormal, color = (if module.disabled: theme.colors[
+      greenColor] else: theme.colors[redColor]))
   imageLabelButton(image = icon, tooltip = tooltip, label = label):
     if playerShip.modules[moduleIndex].disabled:
       playerShip.modules[moduleIndex].disabled = false
@@ -487,6 +492,7 @@ proc showEngineInfo(module: ModuleData; dialog: var GameDialog) {.raises: [],
       playerShip.modules[moduleIndex].disabled = true
       addMessage(message = "You disabled " & playerShip.modules[
           moduleIndex].name & ".", mType = orderMessage)
+  restoreButtonStyle()
 
 proc addOwnersInfo(module: ModuleData; ownersName: string;
     addButton: bool = false; dialog: var GameDialog) {.raises: [], tags: [],
@@ -862,11 +868,11 @@ proc showCabinInfo(module: ModuleData; dialog: var GameDialog) {.raises: [],
       dialog = setError(message = "Can't count the cabin's max value.")
       return
   if module.quality < moduleMaxValue2:
-    setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio = [col1.cfloat,
-        col2b, 100])
+    setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio = [
+        col1.cfloat, col2b, 100])
   else:
-    setLayoutRowStatic2(height = buttonHeight.int, cols = 2, ratio = [col1.cfloat,
-        col2a])
+    setLayoutRowStatic2(height = buttonHeight.int, cols = 2, ratio = [
+        col1.cfloat, col2a])
   label(str = "Quality:")
   var quality: Natural = ((module.quality.float / 100.0) * 100.0).Natural
   changeStyle(field = progressbar, color = theme.colors[blueColor]):
@@ -896,8 +902,8 @@ proc showModuleInfo*(dialog: var GameDialog) {.raises: [], tags: [
           windowNoScrollbar}):
     setLayoutRowDynamic(height = height - buttonHeight - 60, 1)
     group(title = "SkillsGroup", flags = {windowNoFlags}):
-      setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio = [col1.cfloat,
-          col2b - 15, 115])
+      setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio = [
+          col1.cfloat, col2b - 15, 115])
       # Show the module's name
       label(str = "Name:")
       colorLabel(str = module.name, color = theme.colors[goldenColor])
@@ -907,7 +913,8 @@ proc showModuleInfo*(dialog: var GameDialog) {.raises: [], tags: [
         setDialog(x = gameSettings.windowWidth.float / 4)
       # Show the module's status
       showModuleDamage(module = module, dialog = dialog)
-      setLayoutRowStatic2(height = buttonHeight.int, cols = 2, ratio = [col1.cfloat, col2a])
+      setLayoutRowStatic2(height = buttonHeight.int, cols = 2, ratio = [
+          col1.cfloat, col2a])
       # Show the module's weight
       label(str = "Weight:")
       colorLabel(str = $module.weight & " kg", color = theme.colors[goldenColor])
@@ -920,8 +927,8 @@ proc showModuleInfo*(dialog: var GameDialog) {.raises: [], tags: [
         dialog = setError(message = "Can't show the module's size")
         return
       # Show the module's repair material
-      setLayoutRowStatic2(height = buttonHeight.int, cols = 4, ratio = [col1.cfloat,
-          col3, col3, col3])
+      setLayoutRowStatic2(height = buttonHeight.int, cols = 4, ratio = [
+          col1.cfloat, col3, col3, col3])
       label(str = "Repair material:")
       var manyMaterials: bool = false
       for item in itemsList.values:
@@ -938,7 +945,8 @@ proc showModuleInfo*(dialog: var GameDialog) {.raises: [], tags: [
           dialog = setError(message = "Can't count repair material.")
           return
       # Show the module's upgrade skill
-      setLayoutRowStatic2(height = buttonHeight.int, cols = 2, ratio = [col1.cfloat, col2a])
+      setLayoutRowStatic2(height = buttonHeight.int, cols = 2, ratio = [
+          col1.cfloat, col2a])
       label(str = "Repair skill:")
       try:
         colorLabel(str = skillsList[modulesList[
@@ -957,7 +965,8 @@ proc showModuleInfo*(dialog: var GameDialog) {.raises: [], tags: [
         showEngineInfo(module = module, dialog = dialog)
       # Show information about cargo room
       of cargoRoom:
-        setLayoutRowStatic2(height = buttonHeight.int, cols = 2, ratio = [col1.cfloat, col2a])
+        setLayoutRowStatic2(height = buttonHeight.int, cols = 2, ratio = [
+            col1.cfloat, col2a])
         label(str = "Max cargo:")
         try:
           colorLabel(str = $modulesList[module.protoIndex].maxValue & " kg",
@@ -1041,8 +1050,8 @@ proc showModuleInfo*(dialog: var GameDialog) {.raises: [], tags: [
           setLayoutRowStatic2(height = buttonHeight.int, cols = 3, ratio = [
               col1.cfloat - 5, col2b, 107])
         else:
-          setLayoutRowStatic2(height = (labelHeight * 4).int, cols = 3, ratio = [
-              col1.cfloat - 5, col2b, 107])
+          setLayoutRowStatic2(height = (labelHeight * 4).int, cols = 3,
+              ratio = [col1.cfloat - 5, col2b, 107])
         label(str = "Ammunition:")
         group(title = "ammoInfo", flags = (if haveAmmo: {
             windowNoScrollbar} else: {windowNoFlags})):
@@ -1075,7 +1084,8 @@ proc showModuleInfo*(dialog: var GameDialog) {.raises: [], tags: [
               if itemsList[item.protoIndex].itemType == itemsTypesList[
                   modulesList[module.protoIndex].value - 1] and index != ammoIndex:
                 imageLabelButton(image = images[assignAmmoIcon],
-                    label = "     Assign", tooltip = "Assing an ammo to the gun."):
+                    label = "     Assign",
+                        tooltip = "Assing an ammo to the gun."):
                   setDialog(y = gameSettings.windowHeight.float / 10)
                   dialog = assignAmmoDialog
                 break
@@ -1112,8 +1122,8 @@ proc showModuleInfo*(dialog: var GameDialog) {.raises: [], tags: [
             dialog = setError(message = "Can't get the recipe name.")
             return
         if recipeName.len > 0:
-          setLayoutRowStatic2(height = (labelHeight.int * 4), cols = 3, ratio = [
-              col1.cfloat, col2b, 100])
+          setLayoutRowStatic2(height = (labelHeight.int * 4), cols = 3,
+              ratio = [col1.cfloat, col2b, 100])
           label(str = "Order:")
           colorLabel(str = recipeName, color = theme.colors[goldenColor])
           setButtonStyle(field = textNormal, color = theme.colors[redColor])
