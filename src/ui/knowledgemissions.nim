@@ -1,4 +1,4 @@
-# Copyright 2025-2026 Bartek thindil Jasicki
+# Copyright 2025-2027 Bartek thindil Jasicki
 #
 # This file is part of Steam Sky.
 #
@@ -202,7 +202,7 @@ proc showMissionsInfo*(dialog: var GameDialog; height: float) {.raises: [],
           sortAsc: timeAsc, sortDesc: timeDesc),
       HeaderData[MissionsSortOrders](label: "Base reward",
           sortAsc: rewardAsc, sortDesc: rewardDesc)]
-    ratio: array[5, cfloat] = [200.cfloat, 100, 150, 250, 150]
+    ratio: array[5, cfloat] = [350.cfloat, 100, 150, 200, 150]
 
   table(name = "MissionsTable", xScroll = xOffset, headers = headers,
       ratio = ratio, tableTooltip = "missions", tableHeight = height,
