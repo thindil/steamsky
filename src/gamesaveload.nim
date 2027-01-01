@@ -17,7 +17,7 @@
 
 ## Provides code related to saving and loading the game state from file.
 
-import std/[logging, os, strutils, tables, xmltree, xmlparser]
+import std/[logging, os, paths, strutils, tables, xmltree, xmlparser]
 import contracts, nimalyzer
 import basessaveload, config, events, game, goals, log, maps, messages,
     missions, reputation, shipssaveload, statistics, stories, types, utils
@@ -29,7 +29,7 @@ type SaveGameInvalidData* = object of CatchableError
   ## Raised when there is an invalid data in the saved game file.
 {.push ruleOn: "objects".}
 
-var saveName*: string = "" ## The full path to the game save file with file name
+var saveName*: Path = "".Path ## The full path to the game save file with file name
 
 proc saveGame*(prettyPrint: bool = false) {.raises: [KeyError,
     IOError], tags: [WriteIOEffect, RootEffect], contractual.} =
@@ -37,7 +37,7 @@ proc saveGame*(prettyPrint: bool = false) {.raises: [KeyError,
   ##
   ## * prettyPrint - if true, format properly XML before save, default is false,
   ##                 for reduce size of the file
-  logMessage(message = "Start saving game in file " & saveName & ".",
+  logMessage(message = "Start saving game in file " & $saveName & ".",
       messageLevel = lvlInfo)
   var saveTree: XmlNode = newXmlTree(tag = "save", children = [], attributes = {
       "version": $saveVersion}.toXmlAttributes)
@@ -239,15 +239,15 @@ proc saveGame*(prettyPrint: bool = false) {.raises: [KeyError,
     for line in lines.mitems:
       line = line.strip
     saveText = lines.join
-  writeFile(filename = saveName, content = saveText)
-  logMessage(message = "Finished saving game in file " & saveName & ".",
+  writeFile(filename = $saveName, content = saveText)
+  logMessage(message = "Finished saving game in file " & $saveName & ".",
       messageLevel = lvlInfo)
 
 proc loadGame*() {.raises: [IOError, OSError, ValueError,
     Exception], tags: [WriteIOEffect, ReadIOEffect, RootEffect], contractual.} =
   ## Load the game from a file
-  let savedGame: XmlNode = loadXml(path = saveName)
-  logMessage(message = "Start loading game from file " & saveName & ".",
+  let savedGame: XmlNode = loadXml(path = $saveName)
+  logMessage(message = "Start loading game from file " & $saveName & ".",
       messageLevel = lvlInfo)
   # Check the same game compatybility
   if savedGame.attr(name = "version").parseInt > saveVersion:
@@ -451,12 +451,12 @@ proc generateSaveName*(renameSave: bool = false) {.raises: [OSError,
   ## Generate an unique name for the save game file
   ##
   ## * renameSave - if true, rename the existing save game file.
-  let oldSaveName: string = saveName
+  let oldSaveName: Path = saveName
   while true:
-    saveName = saveDirectory.string & playerShip.crew[0].name & "_" &
-        playerShip.name & "_" & $getRandom(min = 100, max = 999) & ".sav"
-    if not fileExists(filename = saveName):
+    saveName = ($saveDirectory & playerShip.crew[0].name & "_" &
+        playerShip.name & "_" & $getRandom(min = 100, max = 999) & ".sav").Path
+    if not fileExists(filename = $saveName):
       break
   if renameSave:
-    if fileExists(filename = oldSaveName):
-      moveFile(source = oldSaveName, dest = saveName)
+    if fileExists(filename = $oldSaveName):
+      moveFile(source = $oldSaveName, dest = $saveName)
