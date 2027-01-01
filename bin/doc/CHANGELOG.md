@@ -93,6 +93,7 @@ All notable changes to this project will be documented in this file.
 - Information about money in a base not updating after buying or selling items
 - Typo in buying items message
 - Tooltips for tables' headers' don't have info about the mouse button
+- The look of button to turn on/off the player's ship's engines
 
 ## [12.9] - 2026-11-01
 
