@@ -53,6 +53,7 @@ All notable changes to this project will be documented in this file.
   Undead faction doesn't need food and drinks.
 - Show warning about low level of food and drinks during travelling only when
   crew members need them
+- Better looking the list of accepted missions
 
 ### Fixed
 - Selecting the proper workshop from their list when showing crafting recipes
