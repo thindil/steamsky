@@ -1,4 +1,4 @@
-# Copyright 2023-2026 Bartek thindil Jasicki
+# Copyright 2023-2027 Bartek thindil Jasicki
 #
 # This file is part of Steam Sky.
 #
@@ -18,14 +18,16 @@
 ## Provides code related to saving and loading the game state from file.
 
 import std/[logging, os, strutils, tables, xmltree, xmlparser]
-import contracts
+import contracts, nimalyzer
 import basessaveload, config, events, game, goals, log, maps, messages,
     missions, reputation, shipssaveload, statistics, stories, types, utils
 
 const saveVersion: Positive = 7 ## The current version of the game saves files
 
+{.push ruleOff: "objects".}
 type SaveGameInvalidData* = object of CatchableError
   ## Raised when there is an invalid data in the saved game file.
+{.push ruleOn: "objects".}
 
 var saveName*: string = "" ## The full path to the game save file with file name
 
