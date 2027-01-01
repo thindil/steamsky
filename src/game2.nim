@@ -1,4 +1,4 @@
-# Copyright 2023-2026 Bartek thindil Jasicki
+# Copyright 2023-2027 Bartek thindil Jasicki
 #
 # This file is part of Steam Sky.
 #
@@ -261,7 +261,7 @@ proc endGame*(save: bool) {.raises: [KeyError, IOError, OSError],
   if save:
     saveGame()
   else:
-    removeFile(file = saveName)
+    removeFile(file = $saveName)
   saveConfig()
   clearGameStats()
   clearCurrentGoal()

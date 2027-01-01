@@ -1,4 +1,4 @@
-# Copyright 2024-2026 Bartek thindil Jasicki
+# Copyright 2024-2027 Bartek thindil Jasicki
 #
 # This file is part of Steam Sky.
 #
@@ -18,7 +18,7 @@
 ## Provides code related to the game's main menu, like showing the
 ## menu, and selecting its various sections
 
-import std/[algorithm, colors, math, os, sequtils, strutils, tables, times]
+import std/[algorithm, colors, math, os, paths, sequtils, strutils, tables, times]
 import contracts, nuklear/nuklear_sdl_renderer
 import ../[basestypes, config, game, game2, gamesaveload, goals,
     halloffame, log, shipscrew, ships2, types, utils]
@@ -531,7 +531,7 @@ proc loadGame*(state: var GameState; dialog: var GameDialog) {.raises: [],
   ## Returns the modified parameter state and dialog. The latter is modified if
   ## any error happened.
   try:
-    saveName = saveClicked
+    saveName = saveClicked.Path
     loadGame()
     if debugMode == menu:
       setDebugData()
