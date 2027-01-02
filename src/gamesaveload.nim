@@ -70,7 +70,7 @@ proc saveGame*(prettyPrint: bool = false) {.raises: [KeyError,
   logMessage(message = "Saving map...", messageLevel = lvlInfo)
   var
     mapElement: XmlNode = newElement(tag = "visitedmap")
-    visited: string = ""
+    visited: XmlAttribute = ""
   for x in MapXRange.low..MapXRange.high:
     for y in MapYRange.low..MapYRange.high:
       if skyMap[x][y].visited:
@@ -106,7 +106,7 @@ proc saveGame*(prettyPrint: bool = false) {.raises: [KeyError,
   for event in eventsList:
     var
       eventElement: XmlNode = newElement(tag = "event")
-      eventData: string = ""
+      eventData: XmlAttribute = ""
     case event.eType
     of doublePrice:
       eventData = $event.itemIndex
@@ -233,7 +233,8 @@ proc saveGame*(prettyPrint: bool = false) {.raises: [KeyError,
   logMessage(message = "Saving player reputation...", messageLevel = lvlInfo)
   saveReputation(saveTree = saveTree)
   logMessage(message = "done", messageLevel = lvlInfo)
-  var saveText: string = $saveTree
+  type SaveData = string
+  var saveText: SaveData = $saveTree
   if not prettyPrint:
     var lines: seq[string] = saveText.splitLines
     for line in lines.mitems:
@@ -393,7 +394,7 @@ proc loadGame*() {.raises: [IOError, OSError, ValueError,
       tmpMission.shipIndex = mission.attr(name = "target").parseInt
     else:
       tmpMission.target = mission.attr(name = "target").parseInt
-    let multiplier: string = mission.attr(name = "multiplier")
+    let multiplier: XmlAttribute = mission.attr(name = "multiplier")
     if multiplier.len > 0:
       tmpMission.multiplier = multiplier.parseFloat
     missions.acceptedMissions.add(y = tmpMission)
