@@ -1,4 +1,4 @@
-# Copyright 2023-2026 Bartek thindil Jasicki
+# Copyright 2023-2027 Bartek thindil Jasicki
 #
 # This file is part of Steam Sky.
 #
