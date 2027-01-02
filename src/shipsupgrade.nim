@@ -251,6 +251,14 @@ proc upgradeShip*(minutes: Positive) {.raises: [KeyError,
         {.ruleOff: "assignments".}
         upgradedModule.weight = upgradedModule.weight + weightGain
         {.ruleOn: "assignments".}
+        addMessage(message = playerShip.crew[workerIndex].name &
+            " has upgraded " & upgradedModule.name & ".", mType = orderMessage, color = green)
+        localMaxValue = (modulesList[upgradedModule.protoIndex].value.float * 1.5).int
+        if localMaxValue < 1:
+          localMaxValue = 1
+        if upgradeValue == localMaxValue:
+          maxUpgradeReached(messageText = "You've reached the maximum upgrade for ")
+          return
       of value:
         if upgradedModule.mType == ModuleType2.engine:
           weightGain *= 10
