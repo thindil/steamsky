@@ -248,6 +248,9 @@ proc upgradeShip*(minutes: Positive) {.raises: [KeyError,
           upgradeValue = upgradedModule.duration
         else:
           discard
+        {.ruleOff: "assignments".}
+        upgradedModule.weight = upgradedModule.weight + weightGain
+        {.ruleOn: "assignments".}
       of value:
         if upgradedModule.mType == ModuleType2.engine:
           weightGain *= 10
