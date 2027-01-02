@@ -95,6 +95,7 @@ All notable changes to this project will be documented in this file.
 - Typo in buying items message
 - Tooltips for tables' headers' don't have info about the mouse button
 - The look of button to turn on/off the player's ship's engines
+- Upgrading the player's ship's modules
 
 ## [12.9] - 2026-11-01
 
