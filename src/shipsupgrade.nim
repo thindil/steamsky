@@ -272,8 +272,18 @@ proc upgradeShip*(minutes: Positive) {.raises: [KeyError,
           upgradedModule.upgradeProgress = ((modulesList[
               upgradedModule.protoIndex].maxValue.float * 2) *
               newGameSettings.upgradeCostBonus.float).int
+        of ModuleType2.cabin:
+          upgradedModule.upgradeProgress = (modulesList[
+              upgradedModule.protoIndex].maxValue.float *
+              newGameSettings.upgradeCostBonus.float).int
+        of ModuleType2.hull:
+          upgradedModule.upgradeProgress = ((modulesList[
+              upgradedModule.protoIndex].maxValue.float * 40) *
+              newGameSettings.upgradeCostBonus.float).int
         else:
           discard
+        if upgradedModule.upgradeProgress == 0:
+          upgradedModule.upgradeProgress = 1
       of value:
         if upgradedModule.mType == ModuleType2.engine:
           weightGain *= 10
