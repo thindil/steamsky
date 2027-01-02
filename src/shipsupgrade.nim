@@ -259,6 +259,21 @@ proc upgradeShip*(minutes: Positive) {.raises: [KeyError,
         if upgradeValue == localMaxValue:
           maxUpgradeReached(messageText = "You've reached the maximum upgrade for ")
           return
+        case upgradedModule.mType
+        of ModuleType2.engine:
+          upgradedModule.upgradeProgress = ((modulesList[
+              upgradedModule.protoIndex].maxValue.float / 20) *
+              newGameSettings.upgradeCostBonus.float).int
+        of ModuleType2.harpoonGun:
+          upgradedModule.upgradeProgress = ((modulesList[
+              upgradedModule.protoIndex].maxValue.float * 10) *
+              newGameSettings.upgradeCostBonus.float).int
+        of ModuleType2.gun, ModuleType2.batteringRam:
+          upgradedModule.upgradeProgress = ((modulesList[
+              upgradedModule.protoIndex].maxValue.float * 2) *
+              newGameSettings.upgradeCostBonus.float).int
+        else:
+          discard
       of value:
         if upgradedModule.mType == ModuleType2.engine:
           weightGain *= 10
